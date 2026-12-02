@@ -1,7 +1,7 @@
 // Design mockup of the five-step flow: Login, Log, Score, Report, Settings.
 // Not the app: nothing here is imported by src/App.tsx or saved anywhere. It exists so
 // layout can be tried in Storybook (npm run storybook) before the real screens change,
-// which waits on Dr. Gupta's review (cmai-mobile-plan.md).
+// which waits on the principal investigator's review (cmai-mobile-plan.md).
 
 import { useState, type CSSProperties, type ReactNode } from "react";
 import { GROUP_LABELS, type FactorGroup } from "../scoring/items";
@@ -145,7 +145,7 @@ export function LoginScreen({ step, method }: LoginProps) {
           <Icon name="lock" size={28} />
         </span>
         <h1 className="mk-h1">CMAI Tracker</h1>
-        <p className="mk-muted">Gupta Lab, Old Dominion University</p>
+        <p className="mk-muted">A university research lab</p>
       </div>
       {method === "phone-pin" ? (
         <>
@@ -180,7 +180,7 @@ export function LoginScreen({ step, method }: LoginProps) {
         <form className="mk-form" onSubmit={(e) => e.preventDefault()}>
           <label>
             Lab email
-            <input type="email" placeholder="name@odu.edu" />
+            <input type="email" placeholder="name@example.edu" />
           </label>
           <label>
             Password
@@ -190,7 +190,8 @@ export function LoginScreen({ step, method }: LoginProps) {
         </form>
       )}
       <p className="mk-open">
-        Open (R1): phone PIN or lab accounts. Lab accounts move data off the phone, which needs Dr. Gupta (IRB, HIPAA).
+        Open (R1): phone PIN or lab accounts. Lab accounts move data off the phone, which needs the principal
+        investigator (IRB, HIPAA).
       </p>
     </Phone>
   );
@@ -808,7 +809,7 @@ function Today({ busy }: { busy: boolean }) {
         })}
       </ul>
       <p className="mk-hint">Newest activity first. Removing a log asks for a reason and a confirm.</p>
-      <p className="mk-open">Open (R4): a day ends at midnight here until Dr. Gupta confirms.</p>
+      <p className="mk-open">Open (R4): a day ends at midnight here until the principal investigator confirms.</p>
     </>
   );
 }

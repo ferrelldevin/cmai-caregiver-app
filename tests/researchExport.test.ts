@@ -162,7 +162,7 @@ function readme(samples: Sample[]) {
   });
   return `# Made-up sample exports (research export contract v1.0.0)
 
-Made-up data only. Six participants, \`data_class: "synthetic"\`, item numbers only. Made by running the real export code on fake logs; nothing here was written by hand. Register F-56, design note 018. Status: assumed, sign-off pending (Dr. Gupta).
+Made-up data only. Six participants, \`data_class: "synthetic"\`, item numbers only. Made by running the real export code on fake logs; nothing here was written by hand. Register F-56, design note 018. Status: assumed, sign-off pending (the principal investigator).
 
 ## How they were made
 

@@ -1,10 +1,10 @@
 # Study protocol and analysis plan (draft)
 
-Build plan step 3.9. Drafted by Claude on 2026-11-21 for Devin to take to Dr. Gupta. **Not sent, not registered, not approved.** Registering it or sending it is Dr. Gupta's call, through Devin. No real data is used or implied anywhere in this draft.
+Build plan step 3.9. Drafted by Claude on 2026-11-21 for Devin to take to the principal investigator. **Not sent, not registered, not approved.** Registering it or sending it is the PI's call, through Devin. No real data is used or implied anywhere in this draft.
 
 Why now: the claim the lab wants to make is that the app's rating agrees with a caregiver's own CMAI. That claim is only as strong as the plan written before the data exists. A plan written afterwards can be read to fit.
 
-Everything here is **proposed**. Nothing is fixed until Dr. Gupta settles the blanks and the open questions, and that has to happen before any data is collected. Blanks marked **for Dr. Gupta** are his to fill. Sources marked _abstract only_ have not been read in full by anyone on the build; confirm them in the full text before this draft is cited.
+Everything here is **proposed**. Nothing is fixed until the PI settles the blanks and the open questions, and that has to happen before any data is collected. Blanks marked **for the PI** are the PI's to fill. Sources marked _abstract only_ have not been read in full by anyone on the build; confirm them in the full text before this draft is cited.
 
 ## 1. Question
 
@@ -20,21 +20,21 @@ Not asked here: whether the app measures agitation better than the CMAI, whether
 - **When.** After each 14-day period ends, the caregiver fills the two-week rating in the app (F-47): all 29 behaviors, 1 to 7, with codes 8 and 9 where the manual allows them. It locks on submit. The form must name the period's start and end dates, so a rating filled a few days late is still about the same 14 days, not the 14 days before the day it was filled.
 - **Blind to what.** The caregiver does not see the app's ratings before or while rating (D-24, assumed, sign-off pending). The app shows them nothing from the logs on that form.
 - **Not blind to.** Their own memory of logging. The same person produces both numbers. This is the main weakness of the design; see section 6.
-- **Stronger variant, for Dr. Gupta to decide (in or out, before the start):** a second informant who did not log also fills a paper CMAI for the same 14 named days. Then the app is compared with someone who never touched it. It is a separate comparison with its own analysis, and it has its own weakness: a person on another shift sees a different part of the resident's day, so some disagreement would not be the app's. If it is in, say who may be the second informant and how much of the period they must have seen.
+- **Stronger variant, for the PI to decide (in or out, before the start):** a second informant who did not log also fills a paper CMAI for the same 14 named days. Then the app is compared with someone who never touched it. It is a separate comparison with its own analysis, and it has its own weakness: a person on another shift sees a different part of the resident's day, so some disagreement would not be the app's. If it is in, say who may be the second informant and how much of the period they must have seen.
 - **Related work, not a model for this design.** Cohen-Mansfield and Libin 2004 compared informant ratings with direct observation by correlation ([DOI 10.1002/gps.1171](https://doi.org/10.1002/gps.1171); _abstract only_). The app's logs are caregiver-entered, not independent observation, and correlation is not agreement.
 
 ## 3. Measures
 
 Proposed here; to be fixed before any data.
 
-**Primary outcome.** Of all eligible item ratings (one behavior, one resident, one period; caregiver rating 1 to 7; period meets the coverage rule in section 5), the share where the app's rating is within 1 point of the caregiver's. Reported with a 95% interval from a bootstrap that resamples whole residents, so that 29 behaviors and several periods from one resident are not counted as independent. **For Dr. Gupta or a statistician:** whether each item rating counts equally (residents with more periods weigh more) or each resident counts equally.
+**Primary outcome.** Of all eligible item ratings (one behavior, one resident, one period; caregiver rating 1 to 7; period meets the coverage rule in section 5), the share where the app's rating is within 1 point of the caregiver's. Reported with a 95% interval from a bootstrap that resamples whole residents, so that 29 behaviors and several periods from one resident are not counted as independent. **For the PI or a statistician:** whether each item rating counts equally (residents with more periods weigh more) or each resident counts equally.
 
 **Pass mark: open (register F-70).** The build has used "88% or more" as the manual's inter-rater figure (p.7), and this draft first did too. The outside review of this draft reports that p.7 gives three figures from three nursing-home units, 92%, 92% and 88%. If so, 88% is the lowest of three observed results, not a standard. Nobody on the build has confirmed this in the manual. Two more reasons it is not settled:
 
 - The same caregiver produces both numbers here, so they can agree more than two independent raters would. The inter-rater figure is not a ceiling for this comparison.
 - A point estimate of 88% is weak evidence. A stricter rule is that the lower end of the 95% interval must clear the mark.
 
-Dr. Gupta sets the mark and the rule, for the use the lab intends, before any data.
+The PI sets the mark and the rule, for the use the lab intends, before any data.
 
 **Chance.** Most behaviors are rated 1 or 2 for most residents, and on such a scale two unrelated ratings are often within 1 point. So the primary outcome is always shown beside the share expected by chance from the two sets of ratings (the sum, over pairs of ratings within 1 point, of the app's share at one rating times the caregiver's share at the other). An overall pass says little about behaviors that are frequent for a resident; those are shown apart.
 
@@ -53,22 +53,22 @@ The code that computes within 1 point and the weighted kappa already exists for 
 
 ## 4. Sample
 
-| Quantity                | Number            | What sets it                                                                                                                                      |
-| ----------------------- | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Residents               | **for Dr. Gupta** | Ratings from one resident are not independent. The interval narrows mainly with residents, and depends on how alike one resident's ratings are    |
-| Periods per resident    | **for Dr. Gupta** | At least 2, so a first period (learning the app) can be looked at beside a later one. That look is exploratory: residents and staffing change too |
-| Caregivers per resident | **for Dr. Gupta** | 1 is the minimum. 2 allows the stronger variant in section 2                                                                                      |
+| Quantity                | Number         | What sets it                                                                                                                                      |
+| ----------------------- | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Residents               | **for the PI** | Ratings from one resident are not independent. The interval narrows mainly with residents, and depends on how alike one resident's ratings are    |
+| Periods per resident    | **for the PI** | At least 2, so a first period (learning the app) can be looked at beside a later one. That look is exploratory: residents and staffing change too |
+| Caregivers per resident | **for the PI** | 1 is the minimum. 2 allows the stronger variant in section 2                                                                                      |
 
-For scale, and as arithmetic only: with 29 behaviors, 10 residents and 2 periods there are 580 item ratings, but the unit that matters is the resident. A statistician should set the number, for the interval on the primary outcome and allowing for left-out periods; this draft does not. Where the residents come from, who is eligible, and how caregivers are trained are also **for Dr. Gupta** and are not in this draft.
+For scale, and as arithmetic only: with 29 behaviors, 10 residents and 2 periods there are 580 item ratings, but the unit that matters is the resident. A statistician should set the number, for the interval on the primary outcome and allowing for left-out periods; this draft does not. Where the residents come from, who is eligible, and how caregivers are trained are also **for the PI** and are not in this draft.
 
 ## 5. Missing data
 
 Rules proposed here, to be fixed before any data.
 
 - **Unlogged days are unknown, not zero** (D-11). The app never scales a count up.
-- **A period is left out** of the primary outcome when fewer than **for Dr. Gupta** of its 14 days have a log or a "nothing to log" check-in. Proposed: fewer than 10. Left-out periods are counted and reported.
+- **A period is left out** of the primary outcome when fewer than **for the PI** of its 14 days have a log or a "nothing to log" check-in. Proposed: fewer than 10. Left-out periods are counted and reported.
 - **Watching hours** (F-38), where used, give the hours someone was actually observing. They are reported beside each period; they do not change a rating.
-- **A rating not submitted** within **for Dr. Gupta** days of the period ending is missing. Proposed: 3 days, because the CMAI asks about the last two weeks and memory moves on.
+- **A rating not submitted** within **for the PI** days of the period ending is missing. Proposed: 3 days, because the CMAI asks about the last two weeks and memory moves on.
 - **Deleted logs** do not count. Every delete carries a reason and stays in the history.
 - **Totals** are compared only for periods where the caregiver gave a 1 to 7 rating on all 29 behaviors. A total over fewer items is not the same score.
 - No imputation. That is a choice, not a cure: left-out periods may be the busy ones where the app would disagree most. So every left-out resident, period and item is counted with its reason, the left-out periods are described beside the kept ones, and the primary outcome is also shown with the coverage rule at 7 and at 12 days.
@@ -77,12 +77,12 @@ Rules proposed here, to be fixed before any data.
 
 | Bias                                                              | How the design limits it                                                                                            | How it is reported                                                                                      |
 | ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| The same person logs and rates, so the two numbers share a memory | Only the stronger variant in section 2, if Dr. Gupta includes it. Otherwise none                                    | Stated as the main limitation; agreement with a non-logging informant shown apart                       |
+| The same person logs and rates, so the two numbers share a memory | Only the stronger variant in section 2, if the PI includes it. Otherwise none                                       | Stated as the main limitation; agreement with a non-logging informant shown apart                       |
 | Logging changes what a caregiver notices                          | None within this design                                                                                             | Stated. First period compared with later periods                                                        |
 | A caregiver who sees ratings anchors on them                      | Ratings hidden until the form is submitted (D-24). Checking that this holds on the study build is a start condition | Any breach is recorded and that period reported apart                                                   |
 | Severe episodes are logged late, because hands are busy           | A late log can be given its real time; the export marks it approximate                                              | The gap between `logged_at` and `occurred_at`, per behavior                                             |
 | Busy shifts log less                                              | Check-ins and watching hours show coverage                                                                          | Agreement shown against days covered                                                                    |
-| The count rule's bands were set by the build, not by a clinician  | D-01 and D-02 are open questions for Dr. Gupta                                                                      | `RULE_VERSION` is stamped on every export. Periods rated under different rule versions are never pooled |
+| The count rule's bands were set by the build, not by a clinician  | D-01 and D-02 are open questions for the PI                                                                         | `RULE_VERSION` is stamped on every export. Periods rated under different rule versions are never pooled |
 
 ## 7. Reporting
 
@@ -93,7 +93,7 @@ Rules proposed here, to be fixed before any data.
 
 ## 8. Preregistration
 
-Recommended, because the pass mark and the leave-out rules are exactly the choices a reader will suspect were made afterwards. The [Center for Open Science](https://www.cos.io/initiatives/prereg) hosts registrations at no cost. Dr. Gupta decides.
+Recommended, because the pass mark and the leave-out rules are exactly the choices a reader will suspect were made afterwards. The [Center for Open Science](https://www.cos.io/initiatives/prereg) hosts registrations at no cost. The PI decides.
 
 ## 9. Before any of this can start
 
@@ -105,7 +105,7 @@ All of these are Stop items in the build plan. None is done.
 4. The internal pilot with made-up data has run and no kill rule fired (V-16, `docs/study/pilot-script.md`).
 5. Written permission from the CMAI's author (P-01).
 
-## What Devin should check before taking this to Dr. Gupta
+## What Devin should check before taking this to the PI
 
 - [ ] The manual's p.7: is within 1 point its measure of agreement, and are its figures 92%, 92% and 88%? (F-70)
 - [ ] The four _abstract only_ sources, in full text.

@@ -1,6 +1,6 @@
 # 025. Correcting a wrong behavior on a log
 
-2026-11-18 · Register: F-64 (new) · Status: built on assumed approval (Devin picked the approach by card, 2026-11-18), sign-off pending (Dr. Gupta) · Switch: `correctBehavior`, lab build only · No database version (no new field) · No export format change · No scoring change
+2026-11-18 · Register: F-64 (new) · Status: built on assumed approval (Devin picked the approach by card, 2026-11-18), sign-off pending (the principal investigator) · Switch: `correctBehavior`, lab build only · No database version (no new field) · No export format change · No scoring change
 
 ## Problem
 
@@ -51,7 +51,7 @@ Codex (CLI 0.159.2) read the code diff on 2026-11-18 and found three things, all
 6. The research export gives the same `record_id` at revision 2, active, with the new item (same file).
 7. In the app, lab build: the row, the list of 28, Back saves nothing, the change, the history line, the tile counts, axe 0 violations in 4 display modes (`e2e/correct-behavior.cjs`).
 
-## Open for Dr. Gupta and Devin
+## Open for the PI and Devin
 
 - A correction to a log in a **finished** period changes that period's app rating, as a delete or a time edit already can. Should corrections close when a period ends, or when the caregiver's blind rating (F-47) is submitted? Assumed: stay open, because the history shows every change.
 - Should a correction be limited to whoever made the log? Assumed no: any signed-in caregiver, recorded by code.

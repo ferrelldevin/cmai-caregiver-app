@@ -42,7 +42,7 @@ describe("study settings", () => {
     expect(lab.labView && lab.caregiverProfiles && lab.blindCmai).toBe(true);
     expect(lab.watchingHours && lab.stoppedTap && lab.extraBeforeChips && lab.exportV2 && lab.protectBackup).toBe(true);
     expect(lab.archivePatients && lab.researchExport && lab.changeReasons && lab.correctBehavior).toBe(true);
-    expect(lab.realExports).toBe(false); // real data waits on Dr. Gupta in writing, not on a build mode
+    expect(lab.realExports).toBe(false); // real data waits on the principal investigator in writing, not on a build mode
     expect(lab.ratingsVisibleToCaregivers).toBe(false);
   });
 

@@ -1,6 +1,6 @@
 # 029. Export fields line up; narrow phones fit
 
-2026-11-18 · Register: F-56 (research export), F-45 (caregiver profiles) · Status: built on assumed approval (Devin), sign-off pending (Dr. Gupta) · Switch: `researchExport` and `caregiverProfiles`, lab build only; the add-form fix is in both builds · No storage change · No scoring change
+2026-11-18 · Register: F-56 (research export), F-45 (caregiver profiles) · Status: built on assumed approval (Devin), sign-off pending (the principal investigator) · Switch: `researchExport` and `caregiverProfiles`, lab build only; the add-form fix is in both builds · No storage change · No scoring change
 
 ## Problem
 

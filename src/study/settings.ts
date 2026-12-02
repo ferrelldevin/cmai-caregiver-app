@@ -1,7 +1,7 @@
 // Every lane B feature reads one switch here. "caregiver" is what a study phone runs: only
-// what Dr. Gupta has signed off. "lab" is for trying features that are built on assumed
+// what the principal investigator has signed off. "lab" is for trying features that are built on assumed
 // approval. The mode is fixed when the app is built, so a caregiver cannot turn anything on.
-// Register F-48. When Dr. Gupta signs a row, one pull request flips that one switch in CAREGIVER.
+// Register F-48. When the PI signs a row, one pull request flips that one switch in CAREGIVER.
 export interface StudySettings {
   labView: boolean; // show "Open: <ID>" labels and register links
   caregiverProfiles: boolean; // R2, F-45 (plan 5.2)
@@ -17,7 +17,7 @@ export interface StudySettings {
   archivePatients: boolean; // D-20 (plan 5.1): a patient with real logs is archived, not erased
   changeReasons: boolean; // G11: every edit and delete needs a reason from a pick list; history is append-only; a history view per log
   correctBehavior: boolean; // F-64: "Change behavior" on a log, saved as a new revision of the same log with the reason wrong_item
-  realExports: boolean; // G1: allow "Export for research" for a resident who is not demo data. Off in both builds until Dr. Gupta says in writing where real exports may be kept (P-03, P-04)
+  realExports: boolean; // G1: allow "Export for research" for a resident who is not demo data. Off in both builds until the PI says in writing where real exports may be kept (P-03, P-04)
   researchExport: boolean; // F-56: "Export for research", the JSON file for the lab pipeline (contract v1.0.0)
 }
 
@@ -64,7 +64,7 @@ export type StudyMode = "caregiver" | "lab";
 // Only the exact word "lab" turns lab mode on. Anything else, including a typo, is a caregiver build.
 export const modeFrom = (value: string | undefined): StudyMode => (value === "lab" ? "lab" : "caregiver");
 // The PIN is switched off, not removed. A lab build made with VITE_STUDY_PIN=on has it, so its
-// check (e2e/sign-in.cjs) keeps running and the code is known to work if Dr. Gupta asks for it back.
+// check (e2e/sign-in.cjs) keeps running and the code is known to work if the PI asks for it back.
 // Only the exact word "on" counts, and only in a lab build: a caregiver build can never have the PIN.
 /**
  * The lab's tools (research export, lab spreadsheets, roles, clock check) sit on one Settings page,

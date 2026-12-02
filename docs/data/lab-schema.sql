@@ -15,9 +15,9 @@
 --   * Ratings are not entered here. `period_score` holds what the app computed, with its rule
 --     version, so it can be checked against the logs at any time.
 --   * No names, rooms or dates of birth anywhere. The key that links a code to a person is kept
---     apart, by the person Dr. Gupta names (data management plan, section 3).
+--     apart, by the person the principal investigator names (data management plan, section 3).
 --
--- Made-up data only until Dr. Gupta approves a real-data location (P-04).
+-- Made-up data only until the PI approves a real-data location (P-04).
 
 -- ---------------------------------------------------------------------------------------------
 -- Reference lists. Filled once by scripts/backup-to-sql.mjs from src/scoring/items.ts and the

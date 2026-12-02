@@ -1,6 +1,6 @@
 # 017. Research export contract (filed, not built)
 
-2026-11-17 · Register: F-56 · Status: proposed on assumed approval (Devin), sign-off pending (Dr. Gupta) · Switch: none yet, nothing is built · Docs only
+2026-11-17 · Register: F-56 · Status: proposed on assumed approval (Devin), sign-off pending (the principal investigator) · Switch: none yet, nothing is built · Docs only
 
 ## Problem
 
@@ -20,7 +20,7 @@ Checked here on 2026-11-17: the fixture passes `cmai_export_check.py` and valida
 
 ## Decision (assumed, reversible)
 
-File the contract as register row F-56. Build nothing. The contract is not changed in this PR; every mismatch below is for Dr. Gupta and Devin to settle before an "Export for research" action is built.
+File the contract as register row F-56. Build nothing. The contract is not changed in this PR; every mismatch below is for the PI and Devin to settle before an "Export for research" action is built.
 
 ## Mismatches with the app's real data model
 
@@ -46,7 +46,7 @@ Found by reading the code, not named in the proposal:
 | 7   | Deleted record is a tombstone                                                      | App keeps `deletedAt`, a reason from a pick list and an optional note                                                                          | Fits. Reason and note stay out of the file (the contract allows no free text)                                                                                                                                                                              |
 | 8   | Nothing about approximate times                                                    | `approx` (caregiver marked the time approximate)                                                                                               | **Lost.** A back-dated log would look exact to the sensor team. Adds a field, so a MINOR bump (1.1.0)                                                                                                                                                      |
 | 9   | Only behaviors                                                                     | Format 2 `labels.csv` also carries "watched" and "unobserved" stretches (D-23, F-38)                                                           | **Gap.** Without them the pipeline cannot tell calm from nobody there. Adds a table, so a MINOR bump                                                                                                                                                       |
-| 10  | "What happened just before" not mentioned                                          | `before` is a pick list (F-41) and Devin told the lab the app has antecedent tokens                                                            | Pick-list values carry no wording and no names; whether they go in is Dr. Gupta's call. Not a contract field today                                                                                                                                         |
+| 10  | "What happened just before" not mentioned                                          | `before` is a pick list (F-41) and Devin told the lab the app has antecedent tokens                                                            | Pick-list values carry no wording and no names; whether they go in is the PI's call. Not a contract field today                                                                                                                                            |
 | 11  | `app_version` semver                                                               | `__APP_VERSION__` is the `package.json` version (`0.3.0`)                                                                                      | Fits                                                                                                                                                                                                                                                       |
 | 12  | `schema_version` is semver text                                                    | App's `BACKUP_FORMAT` and `CSV_FORMAT` are whole numbers (2)                                                                                   | Different things. The contract version must not reuse them                                                                                                                                                                                                 |
 
@@ -68,6 +68,6 @@ For this PR:
 ## Left out
 
 - The export action, any code, any switch in `src/study/settings.ts`. (Built later: note 018.)
-- Changing the contract to fit the app. That is a decision for Dr. Gupta and Devin once the mismatches are read.
-- Real participant data. Where real exports may live waits on Dr. Gupta in writing (P-03, P-04).
+- Changing the contract to fit the app. That is a decision for the PI and Devin once the mismatches are read.
+- Real participant data. Where real exports may live waits on the PI in writing (P-03, P-04).
 - Pipeline side (`sensorlab import-cmai`). Lives in the lab's pipeline project.

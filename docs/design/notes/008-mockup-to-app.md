@@ -20,15 +20,15 @@ Built as decided in the mockup:
 
 Not built, because a decision is still open. The mockup shows these, but the app keeps what it has:
 
-| Mockup shows                                            | App does instead                             | Why                                                                                        | Register  |
-| ------------------------------------------------------- | -------------------------------------------- | ------------------------------------------------------------------------------------------ | --------- |
-| CMAI total on top of Score                              | Behaviors first, total labeled secondary     | Devin chose "mockup only" on 2026-11-06                                                    | D-08      |
-| Sign in with a PIN                                      | No sign-in, as today                         | R1 needs its own design (PIN storage, reset, lockout) and Dr. Gupta's view on lab accounts | R1        |
-| A caregiver name, and "by CD" on each log               | No caregiver shown                           | The app has no caregiver record; who assigns residents is open                             | R2        |
-| A room number under the code                            | Code only                                    | A room number can identify a resident; patients are codes only                             | P-04      |
-| Day ends at midnight (Today)                            | Built that way, marked "Open (R4)" on screen | The app already uses local midnight for days; Dr. Gupta has not confirmed                  | R4        |
-| Group average, 1 to 7                                   | Built that way, marked open                  | Research usually reports group sums                                                        | new, D-17 |
-| Pattern thresholds (20+ logs, 1.5× share, 30 min pairs) | Built that way, marked open                  | Thresholds are a guess until the lab sets them                                             | new, D-18 |
+| Mockup shows                                            | App does instead                             | Why                                                                                                         | Register  |
+| ------------------------------------------------------- | -------------------------------------------- | ----------------------------------------------------------------------------------------------------------- | --------- |
+| CMAI total on top of Score                              | Behaviors first, total labeled secondary     | Devin chose "mockup only" on 2026-11-06                                                                     | D-08      |
+| Sign in with a PIN                                      | No sign-in, as today                         | R1 needs its own design (PIN storage, reset, lockout) and the principal investigator's view on lab accounts | R1        |
+| A caregiver name, and "by CD" on each log               | No caregiver shown                           | The app has no caregiver record; who assigns residents is open                                              | R2        |
+| A room number under the code                            | Code only                                    | A room number can identify a resident; patients are codes only                                              | P-04      |
+| Day ends at midnight (Today)                            | Built that way, marked "Open (R4)" on screen | The app already uses local midnight for days; the PI has not confirmed                                      | R4        |
+| Group average, 1 to 7                                   | Built that way, marked open                  | Research usually reports group sums                                                                         | new, D-17 |
+| Pattern thresholds (20+ logs, 1.5× share, 30 min pairs) | Built that way, marked open                  | Thresholds are a guess until the lab sets them                                                              | new, D-18 |
 
 ## Options for how to build it
 
@@ -38,7 +38,7 @@ Not built, because a decision is still open. The mockup shows these, but the app
 
 ## Decision (proposed)
 
-Option 2, then 3. Devin chose "Phase 1, then parallel" on 2026-11-07: the shell ships first, and once it is merged phases 2 to 5 each get their own thread. He also chose to hold the open questions for Dr. Gupta until phase 4 is built, so he can see the Report screens working.
+Option 2, then 3. Devin chose "Phase 1, then parallel" on 2026-11-07: the shell ships first, and once it is merged phases 2 to 5 each get their own thread. He also chose to hold the open questions for the PI until phase 4 is built, so he can see the Report screens working.
 
 The order and acceptance criteria now live in docs/process/build-plan.md, Stage 4.
 Option 2. Phase 1 first, then phases 2 to 5 one at a time (or in parallel once phase 1 is merged).

@@ -127,10 +127,10 @@ export async function buildResearchExport(input: ResearchExportInput): Promise<R
     throw new ExportBlocked("This resident's code is not a study ID like P-01, so it cannot be exported.");
   const patient = await db.patients.get(patientId);
   if (!patient) throw new ExportBlocked("Pick a resident to export.");
-  // G1: made-up data only until Dr. Gupta says in writing where real exports may live.
+  // G1: made-up data only until the principal investigator says in writing where real exports may live.
   if (!patient.demo && !(input.allowReal ?? study.realExports))
     throw new ExportBlocked(
-      "Only made-up (demo) residents can be exported for now. Exports of real residents stay off until Dr. Gupta says in writing where they may be kept.",
+      "Only made-up (demo) residents can be exported for now. Exports of real residents stay off until the principal investigator says in writing where they may be kept.",
     );
   const deviceId = input.deviceId ?? thisDevice();
   if (!deviceId) throw new ExportBlocked("The app is still starting. Try again in a moment.");

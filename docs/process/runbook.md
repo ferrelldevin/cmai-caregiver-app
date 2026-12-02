@@ -38,7 +38,7 @@ A restore can report fewer logs than expected if the file is damaged; see audit 
 
 ## 4. A phone is lost or stolen
 
-1. Tell Dr. Gupta the same day (data management plan, section 5).
+1. Tell the principal investigator the same day (data management plan, section 5).
 2. The last backup is the record from now on. Note the gap in the register as in entry 3, step 5.
 3. Set up the replacement phone and restore the last backup onto it.
 
@@ -54,8 +54,8 @@ How you notice: "Run the CMAI checks" on DEVIN-DESKTOP prints `RESULT: FAIL`, wh
 
 ## 6. Real data shows up somewhere it should not be
 
-Stop, do not copy it further, and tell Dr. Gupta the same day. Follow the data management plan, section 6. In a pull request or issue: do not quote it in a comment. Deleting it in a new commit is not enough; the history still holds it.
+Stop, do not copy it further, and tell the PI the same day. Follow the data management plan, section 6. In a pull request or issue: do not quote it in a comment. Deleting it in a new commit is not enough; the history still holds it.
 
 ## 7. A security problem is reported
 
-Reports come in privately through the repository's **Security** tab ([SECURITY.md](../../SECURITY.md)). Devin reads it, opens a private fix with GitHub's security advisory, and tells Dr. Gupta if participant data could be involved. Check `docs/security/threat-model.md` for which threat it is and update it in the fix.
+Reports come in privately through the repository's **Security** tab ([SECURITY.md](../../SECURITY.md)). Devin reads it, opens a private fix with GitHub's security advisory, and tells the PI if participant data could be involved. Check `docs/security/threat-model.md` for which threat it is and update it in the fix.

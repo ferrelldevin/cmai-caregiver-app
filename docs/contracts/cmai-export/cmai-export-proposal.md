@@ -1,6 +1,6 @@
 # Data contract draft: CMAI Tracker research export, v1.0.0
 
-**Status:** draft for Devin to file in the CMAI Tracker (Gupta Lab) project's review register. Not filed, not sent. Register ID is assigned there. Idea row: I-043. Replaces the 2026-11-17 first draft (CSV-only).
+**Status:** draft for Devin to file in the CMAI Tracker project's review register. Not filed, not sent. Register ID is assigned there. Idea row: I-043. Replaces the 2026-11-17 first draft (CSV-only).
 
 ## One-minute version
 
@@ -9,7 +9,7 @@
 - Three facts:
   - Tested 2026-11-17 on made-up data: two exports (an edit and a deletion) plus a repeat of the first merged to the right single record, flowed into the pipeline's `events` table with the correct UTC time, and 8 broken files were each rejected with a plain message.
   - Item **numbers** 1 to 29 only. No item wording, names or free text, by contract.
-  - Made-up data only until Dr. Gupta says in writing where real exports may live.
+  - Made-up data only until the principal investigator says in writing where real exports may live.
 
 ## Files in this folder
 
@@ -53,7 +53,7 @@
 >
 > **Done when:** (1) an app export of made-up data passes the schema and `cmai_export_check.py`; (2) an edit and a delete, exported again, merge to the right result; (3) the pipeline build shows the rows in `events` with correct UTC times.
 >
-> **Out of scope:** real participant data (waits on Dr. Gupta), free-text notes, any change to CMAI scoring.
+> **Out of scope:** real participant data (waits on the PI), free-text notes, any change to CMAI scoring.
 
 ---
 
@@ -110,4 +110,4 @@ Agreed by Devin 2026-11-17: keeps two codebases apart and keeps CMAI licensing a
 - I have not read the Tracker's data model. If it has no end time, per-record frequency or review flag, those fields are null/false and the contract still holds. If it logs several items in one entry, each item becomes its own record with its own `record_id`.
 - Item numbers in a research file are assumed fine under CMAI's non-commercial terms (numbers, not wording). Sign-off pending.
 - `device_id` is an install ID, not a hardware ID, so it can't identify a phone. Inference that this is enough to trace which install wrote a record.
-- Where real exports may be stored: Dr. Gupta's call (IRB, HIPAA).
+- Where real exports may be stored: the PI's call (IRB, HIPAA).

@@ -1,6 +1,6 @@
 # 020. Getting logs to the lab every day: the sync design (G12, design only)
 
-2026-11-17 · Status: design only, nothing built · Stop: any server or account the lab has not provided · Decision needed from Dr. Gupta (below)
+2026-11-17 · Status: design only, nothing built · Stop: any server or account the lab has not provided · Decision needed from the principal investigator (below)
 
 ## The answer to the first question
 
@@ -33,14 +33,14 @@ So an automated daily pull has nothing to pull from. A scheduled task on the lab
 
 - **What is sent:** exactly the v1.0.0 file the manual action makes, one per resident and range, built by the same code. Nothing else.
 - **Repeat sends are safe:** the reader keeps the newest `revision` per `record_id`; the same revision with the same content is ignored.
-- **Keys:** one write-only key per install, so it can be revoked for one phone; one read-only key for the lab task. Neither key can do the other's job. Who holds them is Dr. Gupta's call.
+- **Keys:** one write-only key per install, so it can be revoked for one phone; one read-only key for the lab task. Neither key can do the other's job. Who holds them is the PI's call.
 - **Audit:** the store logs every write and every read: when, which key, which resident and range.
-- **Real data:** refused at the app (`realExports` is off, G1) and again at the store, until Dr. Gupta says in writing where real data may land.
+- **Real data:** refused at the app (`realExports` is off, G1) and again at the store, until the PI says in writing where real data may land.
 - **Page policy:** `connect-src` changes from `'self'` to `'self'` plus the one lab origin. That is a deliberate, reviewed change to the threat model (T6).
 - **Offline:** a send queue on the phone, retried when there is signal. No tap from the caregiver.
 - **Burden:** none added. Sending is automatic or done by the lab person.
 
-## Decisions for Dr. Gupta
+## Decisions for the PI
 
 1. Will the lab provide a server or store for logs, and who runs it (a new server, REDCap, or the lab database)?
 2. Where may real exports land, and who holds the keys (P-03, P-04)?

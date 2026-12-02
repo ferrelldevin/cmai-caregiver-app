@@ -38,4 +38,4 @@ A MINOR bump: **v1.0.0 plus optional fields only.** No field is renamed, removed
 
 ## Waiting on
 
-Devin's go. After a yes: update the Python reader first, then the app builder, then the samples, then the lab switches the pipeline over. Dr. Gupta's sign-off still applies to the contract itself.
+Devin's go. After a yes: update the Python reader first, then the app builder, then the samples, then the lab switches the pipeline over. The principal investigator's sign-off still applies to the contract itself.

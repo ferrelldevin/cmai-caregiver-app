@@ -6,7 +6,7 @@
 //   node scripts/backup-to-sql.mjs cmai-backup-2026-10-08.json [cmai-scores-2026-10-08.csv] > import.sql
 //   sqlite3 lab.db < docs/data/lab-schema.sql && sqlite3 lab.db < import.sql
 //
-// Made-up data only until Dr. Gupta approves a real-data location (P-04).
+// Made-up data only until the principal investigator approves a real-data location (P-04).
 
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";

@@ -1,6 +1,6 @@
 # 028. Who is logging? sheet and the switch message
 
-2026-11-18 · Register: F-45 (caregiver profiles), note 002 (patient switcher) · Status: built on assumed approval (Devin), sign-off pending (Dr. Gupta) · Switch: none for the message (both builds); the sheet is `caregiverProfiles`, lab build only · No storage change · No scoring change
+2026-11-18 · Register: F-45 (caregiver profiles), note 002 (patient switcher) · Status: built on assumed approval (Devin), sign-off pending (the principal investigator) · Switch: none for the message (both builds); the sheet is `caregiverProfiles`, lab build only · No storage change · No scoring change
 
 ## Problem
 

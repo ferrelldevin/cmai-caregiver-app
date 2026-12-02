@@ -40,7 +40,7 @@ No chip, no Caregivers row, `#/data/caregivers` is not a page, and `by` is never
 - Browser: `e2e/caregivers.cjs` runs against the lab build in `npm run checks` (a second preview on port 4174): 31 steps, including axe with 0 violations on the new screens in light, dark and both high-contrast modes.
 - Not yet checked on a phone, and not timed with a real caregiver (V-16, internal pilot).
 
-## What would change if Dr. Gupta picks differently
+## What would change if the principal investigator picks differently
 
 - **No caregiver identity (R2 declined):** the switch stays off. `by` is never written.
 - **Residents locked to caregivers:** `orderForCaregiver` becomes a filter, and the switcher hides others. One function and one sheet.

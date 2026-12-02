@@ -1,6 +1,6 @@
-# Review packet for Dr. Gupta
+# Review packet for the principal investigator
 
-Draft, 2026-11-10. Build plan step 3.1. Prepared by Claude (cloud thread) for Devin to bring to Dr. Gupta. Not sent. About 25 minutes.
+Draft, 2026-11-10. Build plan step 3.1. Prepared by Claude (cloud thread) for Devin to bring to the PI. Not sent. About 25 minutes.
 
 ## Start here: six questions (about 3 minutes)
 
@@ -62,7 +62,7 @@ Section A blocks the most work, so it comes first. Section D can be confirmed in
 ## What this packet is built from, and what is missing
 
 - Built from `docs/review-register.md` on `main` at `b753f6f`, the 2026-11-10 whole-project audit, design note 008, and the 2026-11-10 research scan _Missed connections in agitation detection_.
-- **Missing: the review workbook.** It is with Dr. Gupta and not in the project folder or the repo (audit C-05). If it already has marks, the workbook's marks win over this packet; Devin copies them into the register.
+- **Missing: the review workbook.** It is with the PI and not in the project folder or the repo (audit C-05). If it already has marks, the workbook's marks win over this packet; Devin copies them into the register.
 - IDs marked _proposed_ are not in the register yet (plan step 0.8 adds them). P-07 exists only in pull request #41.
 - Not verified by us: whether ODU offers REDCap to this lab; how many years ODU requires data to be kept; the author list of the lab's 2019 CNS Spectrums abstract.
 - AI was used to draft this packet and the documents it points to.
@@ -167,7 +167,7 @@ Each of these is being built now (plan v5, Stage 5) behind a study setting that 
 | F2  | P-05       | Code license and ownership: MIT under Devin's name, or as ODU policy requires ([ODU BOV Policy 1424](https://www.odu.edu/about/policiesandprocedures/bov/board-of-visitors-policy-1424))? | Stays MIT until you say; `CITATION.cff` gets the authors you name                    |      |
 | F3  | P-06       | Do usability sessions with caregivers or nurses need an IRB determination?                                                                                                                | Yes, ask with A2. Sessions (V-09, V-12) wait                                         |      |
 | F4  | V-01       | Agreement study pass mark, fixed before it runs: app within 1 point of each rater on 88% or more of items (manual p.7), with weighted kappa reported beside it                            | Yes. Written down before the study, so the result cannot be read to fit (plan 3.6)   |      |
-| F5  | (3.8)      | May Shanmei Li review and merge pull requests?                                                                                                                                            | Yes. Devin adds her as a collaborator; the register records who can merge            |      |
+| F5  | (3.8)      | May the teammate review and merge pull requests?                                                                                                                                          | Yes. Devin adds them as a collaborator; the register records who can merge           |      |
 | F6  | (3.5)      | Move the repo to an ODU or lab GitHub organization? Moving changes the app's address, so every phone must back up, reinstall and restore                                                  | Only before the first real install, or never. Stays on Devin's account until you say |      |
 
 ---

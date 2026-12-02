@@ -1,10 +1,10 @@
 # 030. Open, tap, done: the caregiver path
 
-2026-11-20 · Register: F-65 · Status: direction from Dr. Gupta, relayed by Devin 2026-11-18; plan picked by Devin by card 2026-11-20 · No storage change · No scoring change
+2026-11-20 · Register: F-65 · Status: direction from the principal investigator, relayed by Devin 2026-11-18; plan picked by Devin by card 2026-11-20 · No storage change · No scoring change
 
 ## Problem
 
-Dr. Gupta's direction (relayed by Devin, 2026-11-18): simplify the app as much as possible to reduce caregiver burden; opening the phone and logging a behavior must not take multiple steps; simple, user-friendly, modern, and still complete.
+The PI's direction (relayed by Devin, 2026-11-18): simplify the app as much as possible to reduce caregiver burden; opening the phone and logging a behavior must not take multiple steps; simple, user-friendly, modern, and still complete.
 
 The app was used at phone size (390 x 844) on main 5a89a7c with made-up demo data, in both builds:
 
@@ -37,7 +37,7 @@ One pull request each, in this order. A step is done when its criteria pass in t
 2. **Log starts with tiles.** The title, the three-line instruction and the backup reminder leave Log; today's count moves into the top bar.
 3. **All 29 behaviors on one page**, the group tabs kept as jump links, so no behavior needs two taps.
 4. **Edits fill in their own reason** (a time change is "wrong time", a behavior change is "wrong behavior"). Delete still asks for a reason and a confirm (D-14).
-5. **Who is logging is remembered; the PIN is switched off** (Devin, by card 2026-11-20). The phone's own lock is the login. The PIN code stays in the repo, off. This changes the assumed answer for R1 (F-46) and goes to Dr. Gupta in the review packet.
+5. **Who is logging is remembered; the PIN is switched off** (Devin, by card 2026-11-20). The phone's own lock is the login. The PIN code stays in the repo, off. This changes the assumed answer for R1 (F-46) and goes to the PI in the review packet.
 6. **The "I'm here" strip leaves Log**; a watch still starts with the first log and ends after four quiet hours (D-25).
 7. **One "Lab and research" row in Settings** holds exports, the clock check, demo data and roles.
 8. **The app always opens on Log.**
@@ -121,7 +121,7 @@ Lab build only (`changeReasons`). Changing a log used to ask why from six reason
 | The behavior (its own path, F-64, unchanged)        | `wrong_item`     |
 | A delete                                            | Still asks, D-14 |
 
-This changes one sentence of F-59 and design note 019: an edit records why, it no longer asks why. The six codes, the append-only history, the history view and the export are unchanged. Adding what happened before is not an error, and the six codes have no better word for it than `other`; a seventh code would change the draft export contract (F-60), so that is left as a question for Dr. Gupta's review packet with step 5.
+This changes one sentence of F-59 and design note 019: an edit records why, it no longer asks why. The six codes, the append-only history, the history view and the export are unchanged. Adding what happened before is not an error, and the six codes have no better word for it than `other`; a seventh code would change the draft export contract (F-60), so that is left as a question for the PI's review packet with step 5.
 
 1. Save change asks nothing and closes the sheet; the entry carries the code in the table (`e2e/change-reasons.cjs`, `tests/reasonFor.test.ts`).
 2. Before saving, the sheet says which reason will be recorded (`e2e/change-reasons.cjs`).
@@ -136,7 +136,7 @@ This changes one sentence of F-59 and design note 019: an edit records why, it n
 
 Lab build only. The PIN (F-46) stood between opening the app and a tile once per shift: a keypad, 4 digits, and a 6-digit setup PIN before the first caregiver could be added. Devin chose by card on 2026-11-20 to take it out of the daily path: who is logging is remembered on the phone, and the phone's own lock is the login. The switch `pin` is now off in both builds.
 
-What this gives up, said plainly: with the PIN, a log's "by" code was backed by a secret (threat model T3, another caregiver on a shared phone). Without it, "by" is whoever the chip says, and anyone holding the unlocked phone can switch it in one tap. The data was never protected by the PIN; that is the phone's passcode (T2), unchanged. This changes the assumed answer for R1 and is Dr. Gupta's to confirm (register F-67, review packet row A8).
+What this gives up, said plainly: with the PIN, a log's "by" code was backed by a secret (threat model T3, another caregiver on a shared phone). Without it, "by" is whoever the chip says, and anyone holding the unlocked phone can switch it in one tap. The data was never protected by the PIN; that is the phone's passcode (T2), unchanged. This changes the assumed answer for R1 and is the PI's to confirm (register F-67, review packet row A8).
 
 The PIN is switched off, not removed. A lab build made with `VITE_STUDY_PIN=on` has it; `npm run checks` builds that too and runs `e2e/sign-in.cjs` against it, so the code is known to work if it is asked for back. A caregiver build can never have the PIN.
 
@@ -148,7 +148,7 @@ The PIN is switched off, not removed. A lab build made with `VITE_STUDY_PIN=on` 
 6. The PIN's own check passes against the PIN build: once per shift, wrong tries, the setup PIN, Sign out, axe in four modes (`e2e/sign-in.cjs`).
 7. The caregiver build is unchanged.
 
-Open for Dr. Gupta, both in the review packet: is the phone's own lock enough as the login (F-67, row A8), and does a change to "what happened before" need its own reason code instead of `other` (F-68, row E8)?
+Open for the PI, both in the review packet: is the phone's own lock enough as the login (F-67, row A8), and does a change to "what happened before" need its own reason code instead of `other` (F-68, row E8)?
 
 ## Acceptance criteria, step 6
 

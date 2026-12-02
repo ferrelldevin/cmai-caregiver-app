@@ -1,10 +1,10 @@
 # 031. One-tap episode start, episode grouping and daily check: proposal check
 
-2026-11-20 · Register: F-66 (new) · Status: proposed, Dr. Gupta sign-off pending · Not built · No code, no switch, no database version, no export change · Docs only
+2026-11-20 · Register: F-66 (new) · Status: proposed, the principal investigator sign-off pending · Not built · No code, no switch, no database version, no export change · Docs only
 
 ## What this is
 
-A register proposal Devin brought from the Gupta Lab Research project on 2026-11-20 for the lab home sensor study. This note files it and checks it against the code, the scoring spec, the export draft and the simplicity rule (F-65, note 030) before anyone builds it. Nothing here is decided.
+A register proposal Devin brought from the lab's research project on 2026-11-20 for the lab home sensor study. This note files it and checks it against the code, the scoring spec, the export draft and the simplicity rule (F-65, note 030) before anyone builds it. Nothing here is decided.
 
 ## The proposal, in short
 
@@ -50,7 +50,7 @@ The rule: nothing is asked before the tap; everything else comes after the tap a
 
 ## Acceptance criteria for this filing
 
-1. F-66 is in `docs/review-register.md` with status "Proposed, Dr. Gupta sign-off pending" and links here.
+1. F-66 is in `docs/review-register.md` with status "Proposed, the PI sign-off pending" and links here.
 2. No source, test, schema or sample file changes; no CMAI item wording added.
 3. CI passes on the pull request.
 
@@ -60,7 +60,7 @@ The proposal's own acceptance criteria (tap written within 1 second, details kee
 
 Codex was asked first (Devin-Laptop, by Remote Control); the request was not allowed within 30 minutes, so per the review gate a different Claude model reviewed it: Claude Sonnet 5.5, a separate session in the cloud container, reading the repo files. It confirmed the code claims and found five things, all checked against the code: the CSV exports already carry `time_approximate` (only the research JSON lacks it), tapped versus entered is only approximate from `at` and `loggedAt`, the lab database schema would change too, and two references to register rows that were then only on open PRs (fixed; F-65 has since merged). Nothing left the cloud session.
 
-## Open for Dr. Gupta and Devin
+## Open for the PI and Devin
 
 - Does the home study need an explicit daily "no", or do watched stretches (F-38) answer it?
 - Should an episode be its own record, or a gap rule over taps that already exist?
@@ -68,6 +68,6 @@ Codex was asked first (Devin-Laptop, by Remote Control); the request was not all
 
 ## Sources
 
-- Proposal text: Devin, 2026-11-20, from the Gupta Lab Research project.
+- Proposal text: Devin, 2026-11-20, from the lab's research project.
 - Scoring spec section 4, `docs/scoring-spec.md`.
 - Notes 015 (watching hours), 019 (change reasons), 021 (v1.1.0 draft), 030 (open, tap, done; F-65).

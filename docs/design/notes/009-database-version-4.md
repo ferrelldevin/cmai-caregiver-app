@@ -15,7 +15,7 @@ Every lane B step needs stored fields: who made a record (R2), when a caregiver 
 1. **One version per feature.** Each step adds what it needs. Phones upgrade five times, and a revert of any one is harder.
 2. **One version 4 with every field and table the plan names, mostly empty until a step uses it.** One upgrade, one restore format, one place to review. Costs some empty tables for a while.
 
-## Decision (assumed answers, each reversible by Devin or Dr. Gupta)
+## Decision (assumed answers, each reversible by Devin or the principal investigator)
 
 Option 2.
 
@@ -47,7 +47,7 @@ A phone that has opened this build cannot open an older one: IndexedDB refuses t
 - **The data dictionary** (`docs/data-dictionary.md`) is in draft PR #46, not on `main`. Its rows for these fields are added when both are merged.
 - **Resident colors** (`color`) are stored and restored but nothing sets them yet; the shell (#41) and step 4.1 decide how.
 
-## What would change if Dr. Gupta picks differently
+## What would change if the PI picks differently
 
 - **D-20 "erase is fine":** switch `archivePatients` stays off; the archive code can be removed in one pull request.
 - **D-22 "offset not needed":** stop writing `tzOffsetMin`; old values do no harm.
