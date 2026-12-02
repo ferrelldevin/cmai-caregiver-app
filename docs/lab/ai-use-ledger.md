@@ -1,6 +1,6 @@
 # AI-use ledger
 
-Running record of which AI service did which job on this project, for Dr. Gupta and for Devin's own reference. One line per job. Anything not confirmed is marked "not recorded".
+Running record of which AI service did which job on this project, for the principal investigator and for Devin's own reference. One line per job. Anything not confirmed is marked "not recorded".
 
 **Rule (Devin, 2026-11-11; P-14, proposed, assumed, sign-off pending):**
 

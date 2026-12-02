@@ -1,16 +1,16 @@
 # 022. A passphrase for real exports, design only (G7)
 
-2026-11-17 · Register: F-61 (new) · Status: DESIGN ONLY, nothing built · Stop: real exports stay off (G1) until Dr. Gupta answers in writing · Docs only
+2026-11-17 · Register: F-61 (new) · Status: DESIGN ONLY, nothing built · Stop: real exports stay off (G1) until the principal investigator answers in writing · Docs only
 
 ## Problem
 
 Today's export is a plain JSON file, which is fine for made-up data. A file of real logs on a phone is a readable record of a person's behavior with a study ID, a date and a device. It could sit in Downloads, a messaging app, an email attachment or a lost USB stick. If real exports are ever allowed, the file should be useless to anyone without the key. A passphrase on the file is the simplest way to get that without a server.
 
-**Encryption is necessary, not sufficient.** It does not decide where real files may be kept, who may export, or whether the IRB allows it. Those stay Dr. Gupta's (P-03, P-04).
+**Encryption is necessary, not sufficient.** It does not decide where real files may be kept, who may export, or whether the IRB allows it. Those stay the PI's (P-03, P-04).
 
 ## Recommendation (plain version)
 
-- The lab chooses one study passphrase and keeps it. **Caregivers never choose, see or type it** (Dr. Gupta's limit: as little caregiver burden as possible).
+- The lab chooses one study passphrase and keeps it. **Caregivers never choose, see or type it** (the PI's limit: as little caregiver burden as possible).
 - The app locks the file with it and never stores it. A lab person or the lab's setup enters it once per phone for the export.
 - The lab opens the file with a small script and the same passphrase.
 - Lose the passphrase and the file cannot be opened. That is the point, so the lab must store it somewhere safe.
@@ -33,7 +33,7 @@ The reader today is Python standard library only. AES-GCM is not in the standard
 
 ## What would still be needed first
 
-1. Dr. Gupta's written answer on **where real exports may be kept** and whether a phone may hold them at all.
+1. The PI's written answer on **where real exports may be kept** and whether a phone may hold them at all.
 2. Who holds the passphrase, how many people know it, and how it changes if someone leaves the lab (a change means old files need the old passphrase kept).
 3. Whether one passphrase for the study is enough, or one per site or per participant (more passphrases mean more to lose).
 4. The IRB's view: some boards treat an encrypted file as still personal data, so encryption may not widen what is allowed.

@@ -1,6 +1,6 @@
 # 019. Change reasons, append-only history and a history view (G11)
 
-2026-11-17 · Register: F-59 (new), F-58 (revision counter part built) · Status: built on assumed approval (Devin), sign-off pending (Dr. Gupta) · Switch: `changeReasons`, lab build only · No database version (new fields are optional and unindexed) · No scoring change
+2026-11-17 · Register: F-59 (new), F-58 (revision counter part built) · Status: built on assumed approval (Devin), sign-off pending (the principal investigator) · Switch: `changeReasons`, lab build only · No database version (new fields are optional and unindexed) · No scoring change
 
 ## Problem
 
@@ -15,7 +15,7 @@ Devin's rule for the lab: no edit or delete without a reason, and nothing lost. 
 
 ## Decision
 
-Extend the existing pieces behind one switch, `changeReasons` (off in the caregiver build, on in lab), so the caregiver build behaves as today until Dr. Gupta signs.
+Extend the existing pieces behind one switch, `changeReasons` (off in the caregiver build, on in lab), so the caregiver build behaves as today until the PI signs.
 
 With the switch on:
 
@@ -38,7 +38,7 @@ Left alone on purpose: scoring (ratings are locked, deleted logs are skipped as 
 6. The export's `revision` follows the counter (`tests/researchExportBuilder.test.ts`).
 7. In the app: the sheet holds changes until Save change, asks why from the six, shows the history view, deletes without a note, 4 display modes clean (`e2e/change-reasons.cjs`). The lab checks that edit in the sheet now press Save change first (`before-chips`, `it-stopped`, `caregivers`).
 
-## Open for Dr. Gupta and Devin
+## Open for the PI and Devin
 
 - Is a held edit plus a reason step too much for a caregiver in the lab study? Kill criterion: if more than 1 in 5 edits in the pilot are abandoned at the reason step, make the reason optional for `wrong_time` fixes.
 - Should "It stopped" count as a change needing a reason? Assumed no.

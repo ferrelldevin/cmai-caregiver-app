@@ -1,6 +1,6 @@
 # Pairing the app's logs with a wristband or camera
 
-Build plan step 3.14. One page for whoever runs a recording session. Lab build only. Made-up data until Dr. Gupta says in writing where real data may live. That approval has to cover every file a session makes, not only the app's: the video, the wristband's export, the phone's exports and backups, and how each is moved. Never put a name or anything that identifies a person in a file name.
+Build plan step 3.14. One page for whoever runs a recording session. Lab build only. Made-up data until the principal investigator says in writing where real data may live. That approval has to cover every file a session makes, not only the app's: the video, the wristband's export, the phone's exports and backups, and how each is moved. Never put a name or anything that identifies a person in a file name.
 
 ## Why
 

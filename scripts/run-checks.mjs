@@ -14,7 +14,7 @@ const PORT = 4173;
 // 127.0.0.1, not "localhost": inside the CI container "localhost" can resolve to an address the server is not on.
 const HOST = "127.0.0.1";
 const URL = `http://${HOST}:${PORT}/`;
-// The lab build (src/study/settings.ts): features built before Dr. Gupta's sign-off, switched on.
+// The lab build (src/study/settings.ts): features built before the principal investigator's sign-off, switched on.
 // Its checks run against a second preview, so the caregiver build above is tested exactly as phones get it.
 const LAB_PORT = 4174;
 const LAB_URL = `http://${HOST}:${LAB_PORT}/`;

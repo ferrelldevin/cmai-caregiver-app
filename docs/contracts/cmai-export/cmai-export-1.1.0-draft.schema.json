@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://gupta-lab.odu.example/schemas/cmai-export/1.1.0-draft",
+  "$id": "https://cmai-lab.example/schemas/cmai-export/1.1.0-draft",
   "title": "CMAI Tracker research export (v1.1.0 DRAFT, not in use)",
   "description": "DRAFT of contract v1.1.0 (MINOR): v1.0.0 plus optional fields only, so every v1.0.0 file is still valid once its schema_version is read as 1.0.0. Not built, not agreed. Item numbers only; never item wording, names or free text.",
   "type": "object",

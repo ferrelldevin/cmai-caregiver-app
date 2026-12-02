@@ -202,7 +202,7 @@ export function TodayScreen({ patientId, observations, checkins, onChange, initi
           <span className="muted"> · day ends at midnight</span>
         </p>
       </div>
-      <OpenLabel id="R4">A day ends at midnight here until Dr. Gupta confirms.</OpenLabel>
+      <OpenLabel id="R4">A day ends at midnight here until the principal investigator confirms.</OpenLabel>
 
       <dl className="stats">
         <div>

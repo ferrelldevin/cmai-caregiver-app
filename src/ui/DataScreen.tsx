@@ -586,8 +586,8 @@ export function DataScreen({
             </p>
             <p className="muted small-print">
               Version {__APP_VERSION__} (build {__BUILD_COMMIT__}) · scoring rule {RULE_VERSION} · Mode:{" "}
-              {STUDY_MODE === "lab" ? "lab (features awaiting sign-off are on)" : "caregiver"} · a prototype for
-              Professor Gupta's Hands-On Lab, not a medical device. Full rules:{" "}
+              {STUDY_MODE === "lab" ? "lab (features awaiting sign-off are on)" : "caregiver"} · a prototype for a
+              university research lab, not a medical device. Full rules:{" "}
               <a
                 href="https://github.com/ferrelldevin/cmai-caregiver-app/blob/main/docs/scoring-spec.md"
                 target="_blank"

@@ -23,7 +23,7 @@ The study tests the app's rating against a caregiver's own CMAI for the same 14 
 - Browser (`e2e/blind-rating.cjs`, lab build): 20 made-up Hitting logs by JM, and the form's text has no "20" or "21" and no score element; no answer chosen in advance; 29 answers kept across leaving; one stored row with `by`, `submittedAt`, `ruleVersion`; lab table shows JM 4 beside the app's 5, within 1; axe 0 violations in four display modes.
 - Not yet done: acceptance criterion 7, Devin filling all 29 one-handed at 390 px in under 3 minutes. A script takes 4 s; a person needs timing on a phone.
 
-## What would change if Dr. Gupta picks differently
+## What would change if the principal investigator picks differently
 
 - **A paper CMAI instead:** switch off. The data model stays for a later import.
 - **Only the primary caregiver rates:** `ratingStatus` filters by My residents (note 010) instead of "logged at least once".

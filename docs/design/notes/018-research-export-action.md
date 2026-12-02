@@ -1,6 +1,6 @@
 # 018. Export for research action (contract v1.0.0)
 
-2026-11-17 · Register: F-56 (built), F-57 and F-58 (proposals only) · Status: built on assumed approval (Devin), sign-off pending (Dr. Gupta) · Switch: `researchExport`, lab build only · No storage change, no database version, no scoring change
+2026-11-17 · Register: F-56 (built), F-57 and F-58 (proposals only) · Status: built on assumed approval (Devin), sign-off pending (the principal investigator) · Switch: `researchExport`, lab build only · No storage change, no database version, no scoring change
 
 > **Update 2026-11-17 (F-58):** picks 1 and 3 are now partly built. A log made after this change saves its own IANA zone name (`tzName`), and a caregiver profile can carry a role (Caregiver, Staff, Researcher), set on the Caregivers page in the lab build. The export uses both and counts how many records still fall back to the phone's zone or the "caregiver" default. Frequency and the review flag stay unstored.
 
@@ -10,9 +10,9 @@ Note 017 filed the research export contract and listed four mismatches with the 
 
 ## Options considered
 
-1. **Wait for Dr. Gupta on all four mismatches.** Nothing to test until then.
+1. **Wait for the PI on all four mismatches.** Nothing to test until then.
 2. **Change storage first** (zone name, role, frequency, review flag at log time). Correct, but a database change that cannot be undone.
-3. **Build read-only on assumed picks, count every use of a pick, propose the storage changes separately.** Chosen: reversible, honest about what is a guess, and the counts show Dr. Gupta how much the guesses matter.
+3. **Build read-only on assumed picks, count every use of a pick, propose the storage changes separately.** Chosen: reversible, honest about what is a guess, and the counts show the PI how much the guesses matter.
 
 ## What is built
 
@@ -61,4 +61,4 @@ Each is checked by a test that names it.
 
 ## G1. Real-resident exports are blocked (follow-up PR)
 
-The first version would have exported a non-demo resident as `data_class: "real"`. That breaks the made-up-data-only rule, so the action now refuses any resident who is not demo data, with a plain message. The switch is `realExports` in `src/study/settings.ts`, off in both builds, and it is not a lab sign-off feature: one pull request turns it on, only after Dr. Gupta says in writing where real exports may be kept (P-03, P-04). Tests: `tests/researchExportBuilder.test.ts` ("G1"), `e2e/research-export.cjs` (a real resident P-07 is refused, a demo resident exports).
+The first version would have exported a non-demo resident as `data_class: "real"`. That breaks the made-up-data-only rule, so the action now refuses any resident who is not demo data, with a plain message. The switch is `realExports` in `src/study/settings.ts`, off in both builds, and it is not a lab sign-off feature: one pull request turns it on, only after the PI says in writing where real exports may be kept (P-03, P-04). Tests: `tests/researchExportBuilder.test.ts` ("G1"), `e2e/research-export.cjs` (a real resident P-07 is refused, a demo resident exports).

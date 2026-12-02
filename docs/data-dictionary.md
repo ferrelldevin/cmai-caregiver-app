@@ -210,7 +210,7 @@ Item names are adapted from the CMAI (© 1991 Cohen-Mansfield) and are not under
 
 ## Part 2. Format 2 (assumed design, lane B)
 
-**Assumed, sign-off pending** (D-23 export format 2, D-22 time zone, F-44 database version 4, F-38 watching hours, F-47 blind day-14 CMAI; all _proposed_). This follows build plan v5 steps 5.1 (database version 4) and 5.10 (export format 2). The code belongs to those build steps; this part is the reference they must match. Each item is behind a study setting and switched off until Dr. Gupta's mark.
+**Assumed, sign-off pending** (D-23 export format 2, D-22 time zone, F-44 database version 4, F-38 watching hours, F-47 blind day-14 CMAI; all _proposed_). This follows build plan v5 steps 5.1 (database version 4) and 5.10 (export format 2). The code belongs to those build steps; this part is the reference they must match. Each item is behind a study setting and switched off until the principal investigator's mark.
 
 Rules for format 2:
 

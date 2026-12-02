@@ -8,6 +8,7 @@ A scoring change is always called out here with its new `RULE_VERSION`. Day-by-d
 
 ### Changed
 
+- People are named by role, not name. The About small print now reads "a prototype for a university research lab", and lab-build notes and the research export message say "the principal investigator". No storage, scoring or export format change.
 - Text follows the reader's own text size (F-69, design note 033). On an iPhone the app now grows with Text Size and Larger Text, and elsewhere with the browser's font size, up to one and a half times the usual size. At larger sizes the Log tiles go two across and the Two weeks table scrolls inside its card. Nothing changes at the usual size. Not yet confirmed on a real iPhone.
 - "When did it happen" chips on the confirmation (F-51, design note 032). After a log, "When?" offers Just now, 5 min ago and 15 min ago; a chip moves the log back from when it was logged and marks the time approximate, as the log details sheet does, and the change history keeps the old time. Three chips, not four: Earlier… is left out because Edit in the same bar opens the same sheet. A chip before the resident's first day is refused with the first-day message. Both builds; in the lab build the reason is filled in as "Wrong time" and nothing is asked.
 - The app opens on Log (F-65, design note 030 step 8). Brought back after 5 minutes or more out of sight, it shows Log wherever it was left; sooner, it stays. A rating, an open sheet or a field being typed in is never taken away. Both builds. Last step of the simplicity plan.

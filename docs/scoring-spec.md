@@ -56,7 +56,7 @@ A plain count can't show "several times an hour", so rating 7 uses timing:
 
 **Codes 8 and 9** (would occur if not prevented; not applicable, p.3, p.5, p.24) are a caregiver's judgment, so the count rule can't give them. They belong in a caregiver's own CMAI rating, kept apart from the app's.
 
-**Proposed, not built: a blind caregiver rating at day 14.** If the lab wants it (pending Dr. Gupta), the caregiver fills in a full CMAI for the period on a separate screen, without seeing the app's ratings or counts first, so their answer isn't anchored on the app's. It is stored on its own and never changes the app's rating; codes 8 and 9 would be recorded there. The comparison of the two belongs in the export, not on the caregiver's screen.
+**Proposed, not built: a blind caregiver rating at day 14.** If the lab wants it (pending the principal investigator), the caregiver fills in a full CMAI for the period on a separate screen, without seeing the app's ratings or counts first, so their answer isn't anchored on the app's. It is stored on its own and never changes the app's rating; codes 8 and 9 would be recorded there. The comparison of the two belongs in the export, not on the caregiver's screen.
 
 ## 6. What the app reports, in order
 

@@ -4,7 +4,7 @@
 
 ## Problem
 
-In the meeting with Dr. Gupta on 2026-10-27, Devin set two rules for the study (his words, paraphrased):
+In the meeting with the principal investigator on 2026-10-27, Devin set two rules for the study (his words, paraphrased):
 
 - **The app's score must not be changeable.** The lab is there to check whether the app's rating matches the caregiver's rating, or is more accurate. If a caregiver can change the app's rating, the check is defeated.
 - **Deleting a logged behavior needs a reason and a confirmation.**
@@ -19,7 +19,7 @@ What the build did before this change:
 
 1. **Keep the review, but store the caregiver's answer beside the app's instead of over it.** The app's rating stays untouched. But the caregiver still sees the app's rating while answering, so their answer leans toward it and can't serve as an independent check. Devin raised this bias himself.
 2. **Remove the review screen; the app's rating is computed from logs only.** Nothing a person enters reaches a score. Codes 8 and 9 can't be recorded until a caregiver's own rating exists.
-3. **Option 2, plus a blind caregiver rating at day 14** on its own screen. Best for the study, but whether the lab wants it is pending Dr. Gupta, so it is not built.
+3. **Option 2, plus a blind caregiver rating at day 14** on its own screen. Best for the study, but whether the lab wants it is pending the PI, so it is not built.
 
 For delete:
 
@@ -38,5 +38,5 @@ For delete:
 ## Left out
 
 - **Who made the change.** The app has no sign-in, so the history can only say which phone. Recording a person needs accounts (F-11).
-- **The blind caregiver rating.** Designed in `scoring-spec.md` §5, not built, until Dr. Gupta decides.
+- **The blind caregiver rating.** Designed in `scoring-spec.md` §5, not built, until the PI decides.
 - **Deleting a whole patient** still removes everything, with its own confirm. It's a data-management step (for example, someone leaving the study), not a correction to a log.

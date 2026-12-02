@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://gupta-lab.odu.example/schemas/cmai-export/1.0.0",
+  "$id": "https://cmai-lab.example/schemas/cmai-export/1.0.0",
   "title": "CMAI Tracker research export",
   "description": "Contract v1.0.0 between the CMAI Tracker app (writer) and the lab sensor pipeline (reader). Item numbers only; never item wording, names or free text.",
   "type": "object",

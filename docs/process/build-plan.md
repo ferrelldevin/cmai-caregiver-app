@@ -2,7 +2,7 @@
 
 Replaces v4 of the same day, which is kept at `plans/archive/build-plan-v4-2026-11-10.md`. Step numbers from v4 are unchanged wherever the step survives. Findings named A-, B-, C- and N- are in `audits/whole-project-audit-2026-11-10.md`. Checked against `main` at `b753f6f`.
 
-This plan covers the whole project: the open pull requests, the bugs the audit proved, the checks and deploy, the lab paperwork, the caregiver screens, the requirements that need Dr. Gupta, the research proposals, and a pass over each discipline a professional team would bring.
+This plan covers the whole project: the open pull requests, the bugs the audit proved, the checks and deploy, the lab paperwork, the caregiver screens, the requirements that need the principal investigator, the research proposals, and a pass over each discipline a professional team would bring.
 
 The brief it was written against is `plans/build-plan-v5-scope.md`.
 
@@ -10,7 +10,7 @@ The brief it was written against is `plans/build-plan-v5-scope.md`.
 
 | Change                                                                                                                                                                                                                           | Where                       | Why                                                                                                       |
 | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------- | --------------------------------------------------------------------------------------------------------- |
-| **Lane B no longer waits.** It is built now on assumed approval, as a draft pull request, switched off for caregivers until Dr. Gupta signs                                                                                      | 1.3                         | Devin, 2026-11-10: "assume that Gupta approves and that there's nothing physically blocking us"           |
+| **Lane B no longer waits.** It is built now on assumed approval, as a draft pull request, switched off for caregivers until the PI signs                                                                                         | 1.3                         | Devin, 2026-11-10: "assume that [the PI] approves and that there's nothing physically blocking us"        |
 | **A third lane, Stop,** for the few things that cannot be done without a person, an account or a send                                                                                                                            | 1.3                         | Same message: "If we physically need his approval to build it, then we can stop"                          |
 | **Steps may stack** on an unmerged branch. Waiting for a merge is not a block                                                                                                                                                    | 1.4                         | Same                                                                                                      |
 | **Stage 5 is fully specified:** study settings, database version 4, caregiver profiles, PIN, blind day-14 CMAI, backup protection, export format 2                                                                               | Stage 5                     | It was a list of titles in v4                                                                             |
@@ -46,17 +46,17 @@ These come from the project instructions. No step in this plan overrides them.
 - Open scoring and data questions get a register ID. Never settle one silently. "Built on assumed approval" is written in the register, with the assumed answer, every time (1.3).
 - Lab work stays in this project and on lab or ODU accounts.
 - Any claim about the CMAI or research cites a manual page, a DOI or a register ID. An inference says it is one.
-- Only Devin merges, marks a draft ready, changes GitHub settings, or sends anything to Dr. Gupta or anyone outside.
+- Only Devin merges, marks a draft ready, changes GitHub settings, or sends anything to the PI or anyone outside.
 
 ### 1.3 Three lanes
 
 Every step is in one lane. The lane is in the status table.
 
-| Lane                             | What it covers                                                                                                                                                                                                                        | May start                              | How it ships                                                                                                                                                                                                                                                      |
-| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **A. Build now**                 | Bug fixes, tests, checks, CI, docs, and screens that only change how existing data is shown                                                                                                                                           | Now                                    | Draft pull request. Devin merges                                                                                                                                                                                                                                  |
-| **B. Build on assumed approval** | Anything that adds or changes a stored field, adds sign-in or caregiver identity, changes what is collected, or adds to what an export contains. Making an existing export safer, or cutting the same data a different way, is lane A | Now                                    | Draft pull request, behind a study setting that is **off** in the caregiver build (step 5.0). Register row says `Built on assumed approval (Devin, 2026-11-10). Sign-off pending`, with the assumed answer. The question stays in Dr. Gupta's review packet (3.1) |
-| **Stop**                         | A real person or real participant data. Sending anything to Dr. Gupta or outside the lab. A server, account or approval the lab has not provided. Merging and GitHub settings                                                         | Only the part marked "can be done now" | Write the design or the draft. Do not fake the missing piece                                                                                                                                                                                                      |
+| Lane                             | What it covers                                                                                                                                                                                                                        | May start                              | How it ships                                                                                                                                                                                                                                                   |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **A. Build now**                 | Bug fixes, tests, checks, CI, docs, and screens that only change how existing data is shown                                                                                                                                           | Now                                    | Draft pull request. Devin merges                                                                                                                                                                                                                               |
+| **B. Build on assumed approval** | Anything that adds or changes a stored field, adds sign-in or caregiver identity, changes what is collected, or adds to what an export contains. Making an existing export safer, or cutting the same data a different way, is lane A | Now                                    | Draft pull request, behind a study setting that is **off** in the caregiver build (step 5.0). Register row says `Built on assumed approval (Devin, 2026-11-10). Sign-off pending`, with the assumed answer. The question stays in the PI's review packet (3.1) |
+| **Stop**                         | A real person or real participant data. Sending anything to the PI or outside the lab. A server, account or approval the lab has not provided. Merging and GitHub settings                                                            | Only the part marked "can be done now" | Write the design or the draft. Do not fake the missing piece                                                                                                                                                                                                   |
 
 Test for lane A. All four must be true:
 
@@ -72,14 +72,14 @@ Rules for lane B work:
 1. **Behind a setting.** The feature reads one switch in `src/study/settings.ts` (step 5.0). Off means the app behaves and looks exactly as before. The demo build has it on, so it can be used and judged.
 2. **One database change.** Every new stored field goes into database version 4 (step 5.1). Do not add a version 5 without a new step in this plan.
 3. **Say how to undo it.** A database upgrade cannot be taken back on a phone. The pull request says so, and says what a phone needs after a revert (export, clear the app, restore).
-4. **Register row first.** Add the row in the same pull request, before the code, with the assumed answer in plain words and what would change if Dr. Gupta picks another option.
-5. **Nothing settled.** If Dr. Gupta later says no, the feature is removed or changed in one pull request and the row records it. That is the plan working, not a failure.
+4. **Register row first.** Add the row in the same pull request, before the code, with the assumed answer in plain words and what would change if the PI picks another option.
+5. **Nothing settled.** If the PI later says no, the feature is removed or changed in one pull request and the row records it. That is the plan working, not a failure.
 
 What is always Stop, whatever a step says:
 
 - Real names, real residents, real times from a real resident, or any real participant data.
-- A usability session, the agreement study, or any test with people outside Devin and Shanmei using made-up data.
-- An IRB submission, an email to the CMAI author, a preregistration, or any message to Dr. Gupta. Draft it. Devin sends it.
+- A usability session, the agreement study, or any test with people outside Devin and a teammate using made-up data.
+- An IRB submission, an email to the CMAI author, a preregistration, or any message to the PI. Draft it. Devin sends it.
 - A lab server, lab accounts, REDCap, or any place data would go off the phone.
 - Merging, marking ready, GitHub settings.
 
@@ -144,7 +144,7 @@ Devin's direction on 2026-11-10: take the recommended pick, record it, keep goin
 
 | #   | Question                                                     | Taken                                                                                                                                                                                                    | What reversing it costs                                              |
 | --- | ------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
-| 1   | What may be built before Dr. Gupta's review?                 | Everything except the Stop list. Lane B ships switched off for caregivers                                                                                                                                | Nothing. Lane B features are removed by their switch                 |
+| 1   | What may be built before the PI's review?                    | Everything except the Stop list. Lane B ships switched off for caregivers                                                                                                                                | Nothing. Lane B features are removed by their switch                 |
 | 2   | Start Stages 0 to 2 now?                                     | Yes                                                                                                                                                                                                      | n/a                                                                  |
 | 3   | Browser checks on Playwright's own runner, plus WebKit (2.6) | Yes                                                                                                                                                                                                      | Fall back to the scripts with a browser switch                       |
 | 4   | When does a merge reach phones (2.7)                         | Every merge deploys for now, with a version stamp and live check. Versions are tagged from 2.7 on; deploying only on a tag starts at lab adoption                                                        | One line in the workflow                                             |
@@ -173,11 +173,11 @@ Checked against `main` at `2c59608` and the pull request list on 2026-11-21. The
 | `main`              | `2c59608`, version 0.3.0 plus the Unreleased entries in `CHANGELOG.md`                                                                                                                                                                                                                                                                                                                                                                  |
 | Mobile requirements | R1 Login: on-phone PIN built (#70), switched off since #121; who is logging is remembered and the phone's own lock is the login (F-67, assumed, sign-off pending). Lab accounts are Stop (5.5). R2 Caregiver and patient: built in the lab build (#69). R3 One-click: met; one tap from open, all 29 behaviors on one page (F-65, #116 to #124). R4 Daily report: the Today tab (#80). R5 Two-week report: the Two weeks tab (#81, #82) |
 | Stages 0 to 2       | Done, except 0.5 (branch clean-up, Devin), 2.3 item 3 (TypeScript 7, waits on `typescript-eslint`), 2.6 (WebKit added, the move to Playwright Test dropped) and 2.10 (manual accessibility pass)                                                                                                                                                                                                                                        |
-| Stage 3             | Written: 3.1 to 3.4, 3.8 (adding a collaborator is still Devin's), 3.13. Not written: 3.9 to 3.12, 3.14 and the pilot script in 3.6. Nothing has been sent to Dr. Gupta                                                                                                                                                                                                                                                                 |
-| Stage 4             | Done, except 4.5 (Devin shows Dr. Gupta). 4.7, the "when did it happen" chips, was built in #127. 4.0 is stopped: the app overtook the mockup                                                                                                                                                                                                                                                                                           |
+| Stage 3             | Written: 3.1 to 3.4, 3.8 (adding a collaborator is still Devin's), 3.13. Not written: 3.9 to 3.12, 3.14 and the pilot script in 3.6. Nothing has been sent to the PI                                                                                                                                                                                                                                                                    |
+| Stage 4             | Done, except 4.5 (Devin shows the PI). 4.7, the "when did it happen" chips, was built in #127. 4.0 is stopped: the app overtook the mockup                                                                                                                                                                                                                                                                                              |
 | Stage 5             | Every lane B step is merged. Database version 4 is in both builds; every feature switch is on in the lab build only (`src/study/settings.ts`). 5.5 is Stop                                                                                                                                                                                                                                                                              |
 | Open pull requests  | #109 and #110, drafts: a self-hosted sync server and the app's send, made-up data only; their register rows are in the drafts                                                                                                                                                                                                                                                                                                           |
-| Dr. Gupta's review  | No sign-off recorded. The packet is `docs/lab/review-packet.md`; every lane B row in the register still reads "assumed, sign-off pending"                                                                                                                                                                                                                                                                                               |
+| The PI's review     | No sign-off recorded. The packet is `docs/lab/review-packet.md`; every lane B row in the register still reads "assumed, sign-off pending"                                                                                                                                                                                                                                                                                               |
 | Real data           | None. Demo data only                                                                                                                                                                                                                                                                                                                                                                                                                    |
 
 ### Merged outside the step list
@@ -236,15 +236,15 @@ Update the Status column in the same pull request that does the step. Status is 
 | 2.11 | Property tests for the scoring rule                            | A                                        | Claude             | none                                           | Done (#59)                                                                                                                                                    |
 | 2.12 | Dependency review on every pull request                        | A                                        | Claude             | 2.4                                            | Done (#58)                                                                                                                                                    |
 | 2.13 | Diagnostics a caregiver can copy                               | A                                        | Claude             | 1.4                                            | Done (#60)                                                                                                                                                    |
-| 3.1  | Review packet for Dr. Gupta                                    | A to write, Stop to send                 | Claude, then Devin | 0.8                                            | Stopped: written (#46, `docs/lab/review-packet.md`); sending is Devin's                                                                                       |
+| 3.1  | Review packet for the PI                                       | A to write, Stop to send                 | Claude, then Devin | 0.8                                            | Stopped: written (#46, `docs/lab/review-packet.md`); sending is Devin's                                                                                       |
 | 3.2  | Data management plan, one page                                 | A to write                               | Claude, then Devin | none                                           | Done (#46)                                                                                                                                                    |
 | 3.3  | Threat model and login standard                                | A to write                               | Claude             | none                                           | Done (#46)                                                                                                                                                    |
 | 3.4  | Data dictionary and export format version                      | A to write; export changes are step 5.10 | Claude             | 0.4                                            | Done (#46; the export columns in #74)                                                                                                                         |
 | 3.5  | Permission, ownership, citation, accounts                      | Stop (Devin sends)                       | Devin              | 3.1                                            | Not started                                                                                                                                                   |
 | 3.6  | Internal pilot, usability sessions, agreement study            | A for the pilot; Stop for the rest       | Devin and the lab  | 5.4, 5.6, 5.7 for the pilot; P-06 for the rest | Pilot script written (`docs/study/pilot-script.md`). Running the pilot is Devin's. The usability sessions and the agreement study are Stop                    |
-| 3.7  | Wording once the lab adopts the app                            | A                                        | Claude             | Dr. Gupta says adopted                         | Not started                                                                                                                                                   |
+| 3.7  | Wording once the lab adopts the app                            | A                                        | Claude             | The PI says adopted                            | Not started                                                                                                                                                   |
 | 3.8  | Continuity: CONTRIBUTING, access, runbook                      | A                                        | Claude and Devin   | 0.7                                            | Done for CONTRIBUTING and the runbook (#46). Adding a collaborator is Devin's                                                                                 |
-| 3.9  | Study protocol and analysis plan, draft                        | A to write, Stop to register or send     | Claude, then Devin | 3.4                                            | Drafted (`docs/study/protocol-draft.md`). Not sent. Sending or registering it is Dr. Gupta's call, through Devin                                              |
+| 3.9  | Study protocol and analysis plan, draft                        | A to write, Stop to register or send     | Claude, then Devin | 3.4                                            | Drafted (`docs/study/protocol-draft.md`). Not sent. Sending or registering it is the PI's call, through Devin                                                 |
 | 3.10 | Research notes: add the scan's sources after a full-text check | A                                        | Claude             | none                                           | Not started                                                                                                                                                   |
 | 3.11 | Who did what, and how AI was used                              | A to write                               | Claude, then Devin | none                                           | Drafted (`docs/lab/contributions.md`). Done when Devin has read and corrected it                                                                              |
 | 3.12 | Caregiver quick card and training script                       | A                                        | Claude             | 4.1                                            | Written (`docs/training/quick-card.md`, `docs/training/five-minute-script.md`), walked through in the app on demo data. Not yet tried with a caregiver        |
@@ -255,7 +255,7 @@ Update the Status column in the same pull request that does the step. Status is 
 | 4.2  | Today tab (mockup phase 3, R4)                                 | A                                        | Claude             | 4.1                                            | Done (#80)                                                                                                                                                    |
 | 4.3  | Two weeks tab (mockup phase 4, R5)                             | A                                        | Claude             | 4.2                                            | Done (#81)                                                                                                                                                    |
 | 4.4  | Fold Score into Two weeks (mockup phase 5)                     | A                                        | Claude             | 4.3                                            | Done (#82)                                                                                                                                                    |
-| 4.5  | Show Dr. Gupta the working screens                             | Stop (Devin shows)                       | Devin              | 4.3, 3.1                                       | Not started                                                                                                                                                   |
+| 4.5  | Show the PI the working screens                                | Stop (Devin shows)                       | Devin              | 4.3, 3.1                                       | Not started                                                                                                                                                   |
 | 4.6  | Log on one page with jump links                                | A                                        | Claude             | 4.1, 4.0                                       | Done (#119, F-65 step 3). Built from design note 030, without 4.0                                                                                             |
 | 4.7  | "When did it happen" on the confirmation                       | A                                        | Claude             | 4.1                                            | Done (#127). Three chips; Devin chose to keep three on 2026-11-21                                                                                             |
 | 4.8  | Lab labels only in lab view                                    | A                                        | Claude             | 5.0, 4.2                                       | Done (#116, F-65 step 1, design note 030)                                                                                                                     |
@@ -352,7 +352,7 @@ No new code except in 0.4, 0.7 and 0.8. Goal: `main` holds everything that is fi
 - **Files:** `docs/process/build-plan.md` (new, a copy of this file), `.claude/skills/requirement-pr/SKILL.md`, `docs/design/notes/008-mockup-to-app.md`, `docs/process/change-process.md`, `README.md`.
 - **Change in the skill, step 1, old:**
   ```
-  1. Confirm Dr. Gupta has marked up the review workbook for this requirement. If not, stop and say so.
+  1. Confirm the PI has marked up the review workbook for this requirement. If not, stop and say so.
   2. Take the next requirement in the plan's build order. One requirement per PR.
   ```
   **new:**
@@ -364,7 +364,7 @@ No new code except in 0.4, 0.7 and 0.8. Goal: `main` holds everything that is fi
 - **Change in note 008:** under "Decision", add one line: `The order and acceptance criteria now live in docs/process/build-plan.md, Stage 4.`
 - **Change in `change-process.md`:** add a section "Lanes" with the three-lane table, the four-part test and the lane B rules from 1.3 of this plan.
 - **Project folder (not the repo):** add this as the first line of `cmai-mobile-plan.md`: `> Replaced on 2026-11-10 by docs/process/build-plan.md in the repo. Kept as the record of what went to the lab on 2026-10-28.`
-- **Project instructions:** Devin changes the line "Nothing gets built until Dr. Gupta marks up the review workbook" to "Follow docs/process/build-plan.md. Lane B work is built switched off on assumed approval and is switched on only after Dr. Gupta's sign-off is in the register." Claude cannot edit project instructions.
+- **Project instructions:** Devin changes the line "Nothing gets built until the PI marks up the review workbook" to "Follow docs/process/build-plan.md. Lane B work is built switched off on assumed approval and is switched on only after the PI's sign-off is in the register." Claude cannot edit project instructions.
 - **Acceptance criteria:**
   1. Searching `.claude` and `docs` for the old list of note numbers in the skill finds nothing.
   2. The skill, note 008, the change process and the plan give the same build order.
@@ -377,7 +377,7 @@ No new code except in 0.4, 0.7 and 0.8. Goal: `main` holds everything that is fi
 - **File:** `docs/review-register.md` only.
 - **Do:** 0. Besides the rows below, add a row for every ID in the table in Part 9.1 of this plan, with status `Proposed`, or `Built on assumed approval. Sign-off pending` once its step is In review. Where this step's older wording and a Stage 5 "Assumed answer" differ (D-20 is one), the row's "today" column says what the app does today and the "proposed" column carries the Stage 5 answer.
   1. Add rows for every ID used elsewhere. D-15, D-16, F-23, F-24: copy the wording from the 2026-11-04 comparison page (link in project memory). If that page cannot be read, add each as "Reserved 2026-11-04, wording to be restored" and tell Devin. F-26 to F-29, D-17, D-18: from note 008's table. P-07: from PR #41 if not already merged with it.
-  2. Add the new rows below. Status `Open`, sign-off from Dr. Gupta, gate G1 unless stated.
+  2. Add the new rows below. Status `Open`, sign-off from the PI, gate G1 unless stated.
 
   | ID   | Decision                                                                                                                                 | In this build                                       | Evidence         |
   | ---- | ---------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------- | ---------------- |
@@ -387,7 +387,7 @@ No new code except in 0.4, 0.7 and 0.8. Goal: `main` holds everything that is fi
   | D-22 | Time zone and clock: record the phone's UTC offset on each log; what to do when a phone changes zone                                     | Local time of the phone, offset not stored          | Audit A-14, N-03 |
   | P-08 | Regulatory status: research tool, not a medical device                                                                                   | App small print says so; no sign-off                | Audit N-07       |
   | P-09 | Languages and reading level the app must support                                                                                         | English only                                        | Audit N-05       |
-  3. Rewrite the Gates table: G0 `Done (interview, October 2026)`. G1 `Lab adoption: Dr. Gupta says in writing that the lab will use the app`. G2 unchanged. Do not change any item's gate.
+  3. Rewrite the Gates table: G0 `Done (interview, October 2026)`. G1 `Lab adoption: the PI says in writing that the lab will use the app`. G2 unchanged. Do not change any item's gate.
   4. Put section V's rows in number order.
 
 - **Acceptance criteria:**
@@ -589,7 +589,7 @@ Each is one pull request, lane A, no scoring change. Each adds the unit test tha
 #### 1.10 Say what the app does not do
 
 - **Why:** Part 7 (ethics). The 29 behaviors include hitting, hurting self or others and falling on purpose (manual p.12 to 13). A caregiver could believe that logging one tells someone. It tells no one. The small print says "not a medical device" but not this.
-- **Register:** P-12 (wording is Dr. Gupta's to approve; built with the wording below). **Branch:** `claude/alerts-no-one`
+- **Register:** P-12 (wording is the PI's to approve; built with the wording below). **Branch:** `claude/alerts-no-one`
 - **Files:** `src/ui/DataScreen.tsx` (welcome card and About page).
 - **Add to the welcome list:**
   ```tsx
@@ -762,9 +762,9 @@ Each is one pull request, lane A, no scoring change. Each adds the unit test tha
 
 ### Stage 3. Lab readiness
 
-Claude drafts. Devin takes them to Dr. Gupta. Nothing here changes the app unless the step names a file under `src/`.
+Claude drafts. Devin takes them to the PI. Nothing here changes the app unless the step names a file under `src/`.
 
-#### 3.1 Review packet for Dr. Gupta
+#### 3.1 Review packet for the PI
 
 - **Why:** C-04, C-05, C-07. One document he can mark in 20 minutes.
 - **First:** Devin puts the review workbook, or a note of where it is and what has been marked, in the project folder under `review/`.
@@ -806,16 +806,16 @@ Claude drafts. Devin takes them to Dr. Gupta. Nothing here changes the app unles
 
 #### 3.5 Permission, ownership, citation, accounts
 
-Devin's actions, after Dr. Gupta answers 3.1:
+Devin's actions, after the PI answers 3.1:
 
 1. P-01: send the permission email to the CMAI author. Record the date in `NOTICE` and the register.
-2. P-05: confirm with Dr. Gupta whether MIT under your name stands. Source: [ODU BOV Policy 1424](https://www.odu.edu/about/policiesandprocedures/bov/board-of-visitors-policy-1424).
+2. P-05: confirm with the PI whether MIT under your name stands. Source: [ODU BOV Policy 1424](https://www.odu.edu/about/policiesandprocedures/bov/board-of-visitors-policy-1424).
 3. `CITATION.cff`: add the authors he names.
 4. Ask whether ODU or the lab has a GitHub organization. Moving the repo changes the app's address, and every installed phone must export, reinstall and restore. Do it before the first real install or not at all.
 
 #### 3.6 Internal pilot, usability sessions, agreement study
 
-- **Internal pilot (V-16). Lane A.** Devin, and Shanmei if she offers, uses the lab build for 7 days with a made-up resident, logging from a script of made-up events (write the script first: `docs/study/pilot-script.md`, about 10 events a day, some late, some at night). No real resident, no real behavior. It tests the tool, not people, so it is not a study; if anyone other than Devin and Shanmei would take part, it becomes a usability session and stops for P-06.
+- **Internal pilot (V-16). Lane A.** Devin, and a teammate if they offer, uses the lab build for 7 days with a made-up resident, logging from a script of made-up events (write the script first: `docs/study/pilot-script.md`, about 10 events a day, some late, some at night). No real resident, no real behavior. It tests the tool, not people, so it is not a study; if anyone other than Devin and that teammate would take part, it becomes a usability session and stops for P-06.
   - **Measure:** logs made against events in the script; share logged within 5 minutes; share of watches that ended by timeout (5.6); share of eligible logs with "it stopped" (5.7); time to fill the day-14 form (5.4); every moment Devin had to stop and think, written down the same day.
   - **Kill rules:** the ones written in 5.6 and 5.7. Also: if fewer than 8 in 10 scripted events are logged by the person who built the app, the flow is too heavy. Stop adding features and go back to Part 8.
   - **Also in the pilot:** the first-click test V-15 (4.6).
@@ -824,28 +824,28 @@ Devin's actions, after Dr. Gupta answers 3.1:
 
 #### 3.7 Wording once the lab adopts the app
 
-- Change `README.md` line 5, the About page small print and the register intro from "interview prototype" to what Dr. Gupta calls the project. Do not do this before he says so.
+- Change `README.md` line 5, the About page small print and the register intro from "interview prototype" to what the PI calls the project. Do not do this before the PI says so.
 
 #### 3.8 Continuity
 
 - `CONTRIBUTING.md`: how to set up (already in the README), the two lanes, the route in 1.4, who merges.
-- Devin: add Shanmei as a collaborator if Dr. Gupta wants her able to review. Write in the register who can merge.
+- Devin: add the teammate as a collaborator if the PI wants them able to review. Write in the register who can merge.
 - `docs/process/runbook.md`: the site is down, a deploy is bad (link to `release.md`), a phone lost its data (restore from backup), a check fails only on the desktop.
 
 #### 3.9 Study protocol and analysis plan, draft
 
 - **Why:** Part 7 (research method). The claim the lab wants to make is that the app's rating agrees with a caregiver's own CMAI. That claim is only as strong as the plan written before the data exists. A plan written after can be read to fit.
-- **Output:** `docs/study/protocol-draft.md`, about three pages. Lane A to write. **Stop:** registering it or sending it is Dr. Gupta's call, through Devin.
+- **Output:** `docs/study/protocol-draft.md`, about three pages. Lane A to write. **Stop:** registering it or sending it is the PI's call, through Devin.
 - **Sections, each one short:**
   1. **Question.** Does the app's rating for each behavior fall within 1 point of a blind caregiver CMAI for the same 14 days? The 1-point standard is the manual's own (p.7).
   2. **Design.** Who rates, when, and blind to what. The caregiver fills the day-14 CMAI (step 5.4) without seeing the app's ratings (D-24). Model: Cohen-Mansfield and Libin 2004, informant rating against direct observation ([DOI 10.1002/gps.1171](https://doi.org/10.1002/gps.1171); read at abstract level, confirm the design in the full text before citing).
   3. **Measures.** Per behavior: agreement within 1 point, and a weighted kappa. For the total: an intraclass correlation, with the form chosen and reported as Koo and Li advise ([DOI 10.1016/j.jcm.2016.02.012](https://doi.org/10.1016/j.jcm.2016.02.012)). State the pass mark before the data: 88% of items within 1 point, the manual's reported floor (p.7).
-  4. **Sample.** How many residents, periods and caregivers, and why. Leave the number blank for Dr. Gupta with the reasoning that sets it.
+  4. **Sample.** How many residents, periods and caregivers, and why. Leave the number blank for the PI with the reasoning that sets it.
   5. **Missing data.** Unlogged days are unknown, not zero (D-11). Watching hours (step 5.6) give the hours actually observed. Say which periods are left out and the rule for it, before seeing any.
   6. **Known biases.** Logging changes what a caregiver notices. A caregiver who sees ratings will anchor on them. Severe episodes get logged late because hands are busy (the `logged_at` minus `occurred_at` gap measures this). Each bias gets one line: how the design limits it and how it will be reported.
   7. **Reporting.** Follow GRRAS for agreement studies ([DOI 10.1016/j.jclinepi.2010.03.002](https://doi.org/10.1016/j.jclinepi.2010.03.002)). If a sensor model is later graded against app labels, follow STARD 2015 ([DOI 10.1136/bmj.h5527](https://doi.org/10.1136/bmj.h5527)).
-  8. **Preregistration.** Recommend it ([Center for Open Science](https://www.cos.io/initiatives/prereg)). Dr. Gupta decides.
-- **Acceptance criteria:** every number in the draft has a source or is marked "for Dr. Gupta"; the statistic and pass mark are fixed in writing; no real data is used or implied.
+  8. **Preregistration.** Recommend it ([Center for Open Science](https://www.cos.io/initiatives/prereg)). The PI decides.
+- **Acceptance criteria:** every number in the draft has a source or is marked "for the PI"; the statistic and pass mark are fixed in writing; no real data is used or implied.
 
 #### 3.10 Research notes: add the scan's sources after a full-text check
 
@@ -856,7 +856,7 @@ Devin's actions, after Dr. Gupta answers 3.1:
   2. Find the number the scan quotes in the full text. If the full text cannot be opened, the row says "abstract only".
   3. Add a row: source with DOI, what it says in one sentence, which step of this plan it supports.
 - **Known corrections to carry in** (checked against Crossref on 2026-11-10):
-  - The lab's 2019 abstract is Nesbitt, Gupta, Maly, Okhravi and Jain, "Feasibility of Using Wearable Sensors to Detect Agitation in Persons with Dementia", CNS Spectrums ([DOI 10.1017/S1092852919000105](https://doi.org/10.1017/S1092852919000105)). The scan left the author list open.
+  - The lab's 2019 abstract is "Feasibility of Using Wearable Sensors to Detect Agitation in Persons with Dementia", CNS Spectrums ([DOI 10.1017/S1092852919000105](https://doi.org/10.1017/S1092852919000105)). The scan left the author list open.
   - Mishra 2023's title says "risk detection", not agitation detection.
   - Capstick is dated 2024 although the DOI string says 2023. Beltrán is 2018 online, 2019 in print.
   - Husebo's 7.0-point figure came from a secondary summary. Confirm it on the BMJ page or drop the number.
@@ -864,9 +864,9 @@ Devin's actions, after Dr. Gupta answers 3.1:
 
 #### 3.11 Who did what, and how AI was used
 
-- **Why:** Part 7 (what is missing). The quality bar says the work must hold up as the team's own and AI use is declared wherever Dr. Gupta, a venue or ODU asks. Today that is one paragraph in the README. A paper or poster will ask for more.
+- **Why:** Part 7 (what is missing). The quality bar says the work must hold up as the team's own and AI use is declared wherever the PI, a venue or ODU asks. Today that is one paragraph in the README. A paper or poster will ask for more.
 - **Output:** `docs/lab/contributions.md`. One table of people and roles using the [CRediT](https://credit.niso.org/) role names, and one section "How AI was used" that says, per kind of work (code, scoring spec, literature scan, design mockups, documents), what an AI model drafted and who checked it.
-- **Rules:** list only what is true and can be shown from the repo history. Leave Dr. Gupta's and Shanmei's rows for Devin to fill. Do not write an authorship order.
+- **Rules:** list only what is true and can be shown from the repo history. Leave the PI's and the teammate's rows for Devin to fill. Do not write an authorship order.
 - **Done when:** Devin has read it and corrected it.
 
 #### 3.12 Caregiver quick card and training script
@@ -884,7 +884,7 @@ Devin's actions, after Dr. Gupta answers 3.1:
 - **Compare, one row each:** stay phone-only with protected backup files carried by hand; ODU-hosted [REDCap](https://projectredcap.org/) with the app sending records to it; a small lab server on ODU infrastructure; a commercial cloud database.
 - **Columns:** where the data sits, who runs it, what IRB and HIPAA need (P-03, P-04), what a caregiver sees, what breaks offline, cost, what must exist before it can start.
 - **State the app's side once:** after step 5.1 every record has an ID that is unique across phones and is never edited in place (edits and deletes are their own records). So joining two phones' data is a union of records. No option above needs a schema change to sync.
-- **Recommendation to write:** phone-only until Dr. Gupta names where data may live. This note does not ask whether ODU has REDCap; question 4 of the packet (3.1) does.
+- **Recommendation to write:** phone-only until the PI names where data may live. This note does not ask whether ODU has REDCap; question 4 of the packet (3.1) does.
 
 #### 3.14 Sensor pairing guide
 
@@ -1007,7 +1007,7 @@ Rules for every step in this stage:
   7. The entry script is under the size budget from step 2.8.
 - **Stop if:** an assertion in `scores-period` has no home on the new screen. That means something Score did was dropped. List it; do not delete the assertion.
 
-#### 4.5 Show Dr. Gupta the working screens
+#### 4.5 Show the PI the working screens
 
 - Stop lane: Devin shows him. Devin shows Today and Two weeks and asks the questions held since 2026-11-07 (R4 day end, D-17, D-18, D-08) plus D-24 (who sees ratings). Answers go in the register with the date.
 
@@ -1023,7 +1023,7 @@ Rules for every step in this stage:
   3. A tile's place on the page is the same on every visit.
   4. Keyboard: Tab moves through tiles in reading order; the tabs are links in a `nav`, not `role="tab"`.
   5. `flows` and `navigation` pass; axe 0 violations in 4 modes.
-- **How it is judged (V-15):** a first-click test. Show the Log screen, name a behavior, record where the first tap lands and how long it takes, for 8 behaviors, on both layouts. Devin and Shanmei can run it on each other with made-up prompts today. With caregivers it is a Stop (3.6).
+- **How it is judged (V-15):** a first-click test. Show the Log screen, name a behavior, record where the first tap lands and how long it takes, for 8 behaviors, on both layouts. Devin and a teammate can run it on each other with made-up prompts today. With caregivers it is a Stop (3.6).
 - **Kill when:** the first-click test shows tabs are faster and no less accurate. Close the pull request and record the result as V-15. Round 3 stays.
 
 #### 4.7 "When did it happen" on the confirmation (F-51)
@@ -1043,7 +1043,7 @@ Rules for every step in this stage:
 
 #### 4.8 Lab labels only in lab view
 
-- **Why:** Part 8, U9. "Open (R4): a day ends at midnight here until Dr. Gupta confirms" is a note from the lab to itself. On a caregiver's screen it is noise, and it invites the question "is this app finished?"
+- **Why:** Part 8, U9. "Open (R4): a day ends at midnight here until the PI confirms" is a note from the lab to itself. On a caregiver's screen it is noise, and it invites the question "is this app finished?"
 - **Needs:** 5.0 (the switch), 4.2 (the first screen with a label). **Files:** new `src/ui/OpenLabel.tsx`, the screens that show a label.
 - **Change:** one component, `<OpenLabel id="R4">a day ends at midnight</OpenLabel>`, that renders nothing unless study setting `labView` is on.
 - **Acceptance criteria:** `grep -rnE "Open[ :(]+(R[0-9]|[DFPV]-)" src/ui` finds only `OpenLabel.tsx`; with `labView` off, no screen contains the text "Open:"; with it on, every label links to its register row.
@@ -1052,7 +1052,7 @@ Rules for every step in this stage:
 
 ### Stage 5. Built on assumed approval
 
-Lane B unless a step says otherwise. Read "Rules for lane B work" in 1.3 first. Each step writes its own design note with the `requirement-pr` skill, numbered after the last note in `docs/design/notes/`. The note copies the step's "Assumed answer" and says what changes if Dr. Gupta picks differently.
+Lane B unless a step says otherwise. Read "Rules for lane B work" in 1.3 first. Each step writes its own design note with the `requirement-pr` skill, numbered after the last note in `docs/design/notes/`. The note copies the step's "Assumed answer" and says what changes if the PI picks differently.
 
 Order: 5.0, 5.1, 5.2, then 5.3, 5.4, 5.6 in any order, then 5.7 to 5.11.
 
@@ -1065,7 +1065,7 @@ Order: 5.0, 5.1, 5.2, then 5.3, 5.4, 5.6 in any order, then 5.7 to 5.11.
 - **New (`src/study/settings.ts`):**
   ```ts
   // Every lane B feature reads one switch here. "caregiver" is what a study phone runs: only
-  // what Dr. Gupta has signed off. "lab" is for trying features that are built on assumed
+  // what the PI has signed off. "lab" is for trying features that are built on assumed
   // approval. The mode is fixed when the app is built, so a caregiver cannot turn anything on.
   export interface StudySettings {
     labView: boolean; // show "Open: <ID>" labels and register links
@@ -1114,7 +1114,7 @@ Order: 5.0, 5.1, 5.2, then 5.3, 5.4, 5.6 in any order, then 5.7 to 5.11.
 - **Builds:** `npm run build` makes the caregiver build (what GitHub Pages serves). `VITE_STUDY_MODE=lab npm run dev` and Storybook run lab mode. Add `"dev:lab": "VITE_STUDY_MODE=lab vite"` using `cross-env` only if PowerShell needs it; test on Devin's desktop.
 - **About page:** `Mode: caregiver` or `Mode: lab (features awaiting sign-off are on)`.
 - **Tests first:** `settingsFor("caregiver")` has every lane B switch off and equals today's behavior; an unknown mode string gives caregiver; every key in `LAB` exists in `CAREGIVER` (so a new switch cannot be forgotten in one).
-- **When Dr. Gupta signs a row:** one pull request flips that one switch in `CAREGIVER`, and the register row gets the date. Nothing else changes.
+- **When the PI signs a row:** one pull request flips that one switch in `CAREGIVER`, and the register row gets the date. Nothing else changes.
 - **Acceptance criteria:** tests pass; the caregiver build is byte-for-byte the same in behavior (every existing browser check passes untouched); browser checks gain a second run in lab mode once a lane B feature exists.
 
 #### 5.1 Database version 4
@@ -1224,7 +1224,7 @@ Order: 5.0, 5.1, 5.2, then 5.3, 5.4, 5.6 in any order, then 5.7 to 5.11.
 - **What a PIN on the phone is, and is not.** It says who is logging, and it stops a passer-by opening the app. It does not protect the data from someone who has the unlocked phone and a computer: a 4-digit secret has 10,000 values and anything encrypted with it can be opened by trying them all. The phone's own passcode and its built-in storage encryption are the real guard. Write this in the design note and in the threat model in these words. Do not describe the PIN as encryption anywhere.
 - **Standard followed:** NIST SP 800-63B treats a secret that unlocks something on the device as an "activation secret": at least 4 characters, 6 recommended, and no more than 10 wrong tries in a row ([SP 800-63B-4, "Activation secrets"](https://pages.nist.gov/800-63-4/sp800-63b.html); read 2026-11-10). It would not pass as a password on its own, where the minimum is 15.
 - **Assumed answers:**
-  - 4 digits, as the mockup shows. Six is NIST's "should". Four is taken because the caregiver enters it one-handed at the start of a shift; list it in the register as an assumed answer for Dr. Gupta to confirm or raise.
+  - 4 digits, as the mockup shows. Six is NIST's "should". Four is taken because the caregiver enters it one-handed at the start of a shift; list it in the register as an assumed answer for the PI to confirm or raise.
   - Asked **once per shift**: when the app opens with no one signed in, when someone taps "Switch caregiver", and after 12 hours signed in. Never between opening the app and tapping a tile during a shift. Locking the phone does not sign the caregiver out; the phone's lock covers that.
   - Wrong PIN: after 5 tries a 30-second wait that doubles each time; after 10 in a row that caregiver is locked until a setup PIN is entered.
   - **Setup PIN:** 6 digits, set when the first caregiver is added, held by whoever set up the phone. It resets a caregiver's PIN and unlocks a locked one. It reads no data. If it is lost: export a backup, clear the app, restore, set up again. Logs are never behind the PIN, so nothing is lost.
@@ -1398,7 +1398,7 @@ A checklist, not a build. Every line needs a name and a date in the register. Al
 - [ ] IRB determination or approval in hand (P-03), and it covers data about caregivers (watching hours, caregiver codes, the day-14 rating), not only residents
 - [ ] Data management plan approved (3.2); the app's backup message names the approved place
 - [ ] CMAI permission in writing (P-01)
-- [ ] Every lane B row that is switched on in the caregiver build has Dr. Gupta's sign-off and a date in the register. A row "built on assumed approval" stays switched off
+- [ ] Every lane B row that is switched on in the caregiver build has the PI's sign-off and a date in the register. A row "built on assumed approval" stays switched off
 - [ ] Whose phones (P-10): the lab's or the caregivers' own. If their own: a written rule for what happens to the data when a caregiver leaves
 - [ ] Every study phone has a passcode and auto-lock. The PIN in 5.3 does not replace this
 - [ ] The app is served from an address the lab or ODU controls, that can send security headers
@@ -1429,15 +1429,15 @@ A checklist, not a build. Every line needs a name and a date in the register. Al
 
 ## Part 6. Routines
 
-| When                         | What                                                                                                                                                                                                                          | Who                  |
-| ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------- |
-| Every pull request           | The route in 1.4. `simplify`, then `code-review`. `security-review` if it touches storage, export, restore, sign-in or backup protection                                                                                      | Claude               |
-| Every lane B pull request    | Also: both builds checked (caregiver and lab); the register row says "built on assumed approval, sign-off pending"; the description says how to undo                                                                          | Claude               |
-| Every merge                  | Deploy run green; step marked Done; steps stacked on it rebased                                                                                                                                                               | Claude               |
-| When Dr. Gupta answers a row | One pull request: flip that switch in `src/study/settings.ts` or change the build to his answer; date in the register                                                                                                         | Claude, Devin merges |
-| First week of each month     | Merge the Dependabot minor-and-patch pull request; run the CMAI checks on the desktop                                                                                                                                         | Devin                |
-| Every quarter                | Rerun `plans/whole-project-audit-prompt.md`; download a backup on the phone and restore it on a second device; review `ignore` entries in `dependabot.yml`; reread Part 7's "not now" rows and move any whose reason has gone | Devin and Claude     |
-| Each release                 | `docs/process/release.md`                                                                                                                                                                                                     | Devin                |
+| When                      | What                                                                                                                                                                                                                          | Who                  |
+| ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------- |
+| Every pull request        | The route in 1.4. `simplify`, then `code-review`. `security-review` if it touches storage, export, restore, sign-in or backup protection                                                                                      | Claude               |
+| Every lane B pull request | Also: both builds checked (caregiver and lab); the register row says "built on assumed approval, sign-off pending"; the description says how to undo                                                                          | Claude               |
+| Every merge               | Deploy run green; step marked Done; steps stacked on it rebased                                                                                                                                                               | Claude               |
+| When the PI answers a row | One pull request: flip that switch in `src/study/settings.ts` or change the build to the PI's answer; date in the register                                                                                                    | Claude, Devin merges |
+| First week of each month  | Merge the Dependabot minor-and-patch pull request; run the CMAI checks on the desktop                                                                                                                                         | Devin                |
+| Every quarter             | Rerun `plans/whole-project-audit-prompt.md`; download a backup on the phone and restore it on a second device; review `ignore` entries in `dependabot.yml`; reread Part 7's "not now" rows and move any whose reason has gone | Devin and Claude     |
+| Each release              | `docs/process/release.md`                                                                                                                                                                                                     | Devin                |
 
 ---
 
@@ -1458,7 +1458,7 @@ One table per discipline. Each gap is a step in Part 5 or a "not now" with its r
 | Will it be reported to a standard?                                                           | None named                                                                                                                                                                 | 3.9 section 7 (GRRAS; STARD if a model is graded)            |
 | Who is an author, and how is AI use declared?                                                | One README paragraph                                                                                                                                                       | 3.11                                                         |
 | Is the rule reproducible later?                                                              | `RULE_VERSION` and `docs/test-cases.json` exist                                                                                                                            | 5.10 puts rule, format and app version in every file         |
-| **Not now:** a second site, a power calculation by Claude, a public preregistration          |                                                                                                                                                                            | Dr. Gupta's calls. 3.9 leaves the blanks and the reasoning   |
+| **Not now:** a second site, a power calculation by Claude, a public preregistration          |                                                                                                                                                                            | The PI's calls. 3.9 leaves the blanks and the reasoning      |
 
 ### 7.2 Ethics and study conduct
 
@@ -1546,22 +1546,22 @@ One table per discipline. Each gap is a step in Part 5 or a "not now" with its r
 | End of study: getting data out and phones cleared                        | Stage 6, 3.2                      |
 | A short list of what could sink the study                                | Below                             |
 
-**Risks, shortest useful list.** Likelihood and impact are Claude's judgment, for Dr. Gupta and Devin to correct.
+**Risks, shortest useful list.** Likelihood and impact are Claude's judgment, for the PI and Devin to correct.
 
-| Risk                                               | Likely             | Impact                               | What limits it                                                             |
-| -------------------------------------------------- | ------------------ | ------------------------------------ | -------------------------------------------------------------------------- |
-| Caregivers stop logging after week one             | High               | The study has no data                | 3.12, 4.1, 4.6, 4.7, the internal pilot's kill rules                       |
-| A phone is lost or cleared mid-period              | Medium             | That resident's period is lost       | 1.8, 1.9, 5.11                                                             |
-| IRB says caregiver data needs its own consent      | Medium             | Watching hours and profiles stay off | They are switches; the study runs without them                             |
-| Dr. Gupta picks differently from an assumed answer | High, on some rows | Rework                               | Each lane B step states the undo; switches; no rating depends on any of it |
-| The count bands (D-01) are wrong                   | Unknown            | Agreement fails                      | Bands are a table; 3.9 fixes the test first; RULE_VERSION records a change |
-| Real data lands in GitHub or a chat                | Low                | Serious                              | Rule 1.2; made-up data only; Stage 6 step                                  |
+| Risk                                            | Likely             | Impact                               | What limits it                                                             |
+| ----------------------------------------------- | ------------------ | ------------------------------------ | -------------------------------------------------------------------------- |
+| Caregivers stop logging after week one          | High               | The study has no data                | 3.12, 4.1, 4.6, 4.7, the internal pilot's kill rules                       |
+| A phone is lost or cleared mid-period           | Medium             | That resident's period is lost       | 1.8, 1.9, 5.11                                                             |
+| IRB says caregiver data needs its own consent   | Medium             | Watching hours and profiles stay off | They are switches; the study runs without them                             |
+| The PI picks differently from an assumed answer | High, on some rows | Rework                               | Each lane B step states the undo; switches; no rating depends on any of it |
+| The count bands (D-01) are wrong                | Unknown            | Agreement fails                      | Bands are a table; 3.9 fixes the test first; RULE_VERSION records a change |
+| Real data lands in GitHub or a chat             | Low                | Serious                              | Rule 1.2; made-up data only; Stage 6 step                                  |
 
 ---
 
 ## Part 8. Design and flow review
 
-The test for every screen: a tired caregiver, mid-shift, one hand, a resident who needs them. The pictures are proposals drawn in the mockup, not app code: `plans/round-4-mockup-proposals.patch` (step 4.0 applies it) and the round 4 page at https://claude.ai/artifact/99uHyDxe2WmGt1b52QhEuQ. These are the assumed picks recorded in Part 2. Any of them can be reversed by Devin, and Dr. Gupta sees the working screens at 4.5.
+The test for every screen: a tired caregiver, mid-shift, one hand, a resident who needs them. The pictures are proposals drawn in the mockup, not app code: `plans/round-4-mockup-proposals.patch` (step 4.0 applies it) and the round 4 page at https://claude.ai/artifact/99uHyDxe2WmGt1b52QhEuQ. These are the assumed picks recorded in Part 2. Any of them can be reversed by Devin, and the PI sees the working screens at 4.5.
 
 ### 8.1 What changes from round 3, and why
 
