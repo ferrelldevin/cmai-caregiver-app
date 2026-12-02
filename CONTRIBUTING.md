@@ -1,6 +1,6 @@
 # Contributing to CMAI Tracker
 
-For anyone joining the work: a lab member, a student, or an AI coding agent. Setup is in [README.md, "Run it"](README.md#run-it). The full build order is `docs/process/build-plan.md` once build plan step 0.7 lands it in the repo; until then it is in the project folder.
+For anyone joining the work: a lab member, a student, or an AI coding agent. Setup is in [README.md, "Run it"](README.md#run-it). The full build order is in [`docs/process/build-plan.md`](docs/process/build-plan.md).
 
 ## Rules that do not bend
 
