@@ -32,7 +32,7 @@ A scoring change is always called out here with its new `RULE_VERSION`. Day-by-d
 - The script for the internal pilot: seven days, one made-up resident, 72 made-up events from a fixed seed, with what to write down each evening and how each measure is read from the backup (V-16, build plan 3.6). No app change.
 - Sensor pairing guide, one page: filming the clock check at the start and end of a session, which lab file holds what, how to line up two clocks, and what the labels cannot say (build plan 3.14). No app change.
 - A draft of who did what and how AI was used, with CRediT role names and counts from the commit history, for Devin to correct (build plan 3.11). No app change.
-- A draft study protocol and analysis plan: the question, the design, the statistics and the 88% pass mark fixed before any data, the leave-out rules, the known biases, and the blanks that are Dr. Gupta's (build plan 3.9). Not sent. No app change.
+- A draft study protocol and analysis plan: the question, the design, the statistics and the 88% pass mark fixed before any data, the leave-out rules, the known biases, and the blanks that are the principal investigator's (build plan 3.9). Not sent. No app change.
 - Design note 031 (F-66): the one-tap episode, episode grouping and daily check proposal for the lab home study, checked against the code and the simplicity rule. Proposal only; nothing built.
 - Correct a wrong behavior, lab build only (F-64, design note 025): "Change" beside the behavior on the log details sheet. The same log is corrected and its history keeps the first pick with the reason Wrong behavior; nothing is deleted, no second log is made, and it is counted once. No database version, no export format change, no scoring change.
 - Each new log saves the phone's time-zone name, and each caregiver profile can carry a role (Caregiver, Staff, Researcher) in the lab build; the research export uses both (F-58). Older records keep the old defaults. No database version.
@@ -41,7 +41,7 @@ A scoring change is always called out here with its new `RULE_VERSION`. Day-by-d
 - A random test (1,000 runs, fixed seed) of edits, deletes and restores followed by exports: revision always equals the number of real changes, the same revision never carries different content, history matches, and every 25th run passes the lab's Python reader (G8). No app change.
 - A test that checks the export's time-zone arithmetic against Python's zoneinfo in 21 zones around every 2026 clock change, half-hour and 45-minute zones included (G2). No app change.
 - Change reasons, lab build only (F-59): every edit and delete asks why from a list of six; edits are held until Save change; history is never rewritten; the log details sheet shows every version. A revision counter on each log feeds the research export.
-- "Export for research" refuses a resident who is not demo data until the `realExports` setting is turned on (needs Dr. Gupta in writing).
+- "Export for research" refuses a resident who is not demo data until the `realExports` setting is turned on (needs the principal investigator in writing).
 - "Export for research", lab build only (F-56, design note 018): one resident and date range to one JSON file in the research export contract v1.0.0. Read-only; shows how many records used each assumed default before saving. No storage or scoring change. Made-up sample files in `docs/contracts/cmai-export/samples/`.
 
 - Safari (WebKit) browser checks: `npm run checks:webkit` runs the same checks in WebKit, and CI runs them as a job that does not block a merge for now. The screenshot check stays Chromium only.
@@ -94,8 +94,8 @@ A scoring change is always called out here with its new `RULE_VERSION`. Day-by-d
 - Issue forms for bug reports and change requests, each warning against real participant data.
 - Every file is now formatted with Prettier, and `npm run lint` fails on unformatted files (so CI does too). No logic changed.
 
-- Study settings (`src/study/settings.ts`, F-48): one switch per feature built before Dr. Gupta's sign-off. The normal build has them all off; `VITE_STUDY_MODE=lab` builds the lab version with them on. Settings > About shows which one is running.
-- Lab readiness drafts for Dr. Gupta (build plan Stage 3): `docs/security/threat-model.md`, `docs/data-dictionary.md`, `docs/lab/data-management-plan.md`, `docs/lab/review-packet.md`, `CONTRIBUTING.md` and `docs/process/runbook.md`. Docs only; no app, scoring or export change.
+- Study settings (`src/study/settings.ts`, F-48): one switch per feature built before the principal investigator's sign-off. The normal build has them all off; `VITE_STUDY_MODE=lab` builds the lab version with them on. Settings > About shows which one is running.
+- Lab readiness drafts for the principal investigator (build plan Stage 3): `docs/security/threat-model.md`, `docs/data-dictionary.md`, `docs/lab/data-management-plan.md`, `docs/lab/review-packet.md`, `CONTRIBUTING.md` and `docs/process/runbook.md`. Docs only; no app, scoring or export change.
 - Lab database frame: `docs/data/lab-schema.sql` (runs on SQLite and PostgreSQL), `docs/data/lab-database.md`, and `scripts/backup-to-sql.mjs`, which loads a backup file and its scores CSV into it. Tested in `tests/backupToSql.test.ts`. Reads files only; the app is unchanged.
 - The app no longer saves a patient code in `localStorage`. It opens on the resident with the newest log (the first resident when there are no logs), and removes the old saved code on first open.
 - `docs/process/release.md`: how to cut a release and how to undo a bad deploy. The deploy job now checks that the live page shows the commit it just deployed.
@@ -168,7 +168,7 @@ A scoring change is always called out here with its new `RULE_VERSION`. Day-by-d
 
 ### Added
 
-- Welcome card and About page say "This app tells no one. A log is a record for the study. For an injury or an emergency, do what your workplace says." so a caregiver does not think logging a hit alerts anyone (P-12; wording is Dr. Gupta's to approve).
+- Welcome card and About page say "This app tells no one. A log is a record for the study. For an injury or an emergency, do what your workplace says." so a caregiver does not think logging a hit alerts anyone (P-12; wording is the principal investigator's to approve).
 
 ### Removed
 

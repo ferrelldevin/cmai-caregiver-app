@@ -1,22 +1,22 @@
 # Contributing to CMAI Tracker
 
-For anyone joining the work: a lab member, a student, or an AI coding agent. Setup is in [README.md, "Run it"](README.md#run-it). The full build order is `docs/process/build-plan.md` once build plan step 0.7 lands it in the repo; until then it is in the project folder.
+For anyone joining the work: a lab member, a student, or an AI coding agent. Setup is in [README.md, "Run it"](README.md#run-it). The full build order is in [`docs/process/build-plan.md`](docs/process/build-plan.md).
 
 ## Rules that do not bend
 
 - **Made-up data only**, in code, tests, screenshots, pull requests, issues and chats. If you see anything that looks like real participant data, follow [SECURITY.md](SECURITY.md) and do not copy it.
 - **Nobody edits a rating.** Ratings come from live logs only (register D-14). A delete needs a reason and a confirm.
-- **A scoring change** needs a new `RULE_VERSION` in `src/scoring/engine.ts`, updated `docs/test-cases.json`, and Dr. Gupta's sign-off in `docs/review-register.md`.
+- **A scoring change** needs a new `RULE_VERSION` in `src/scoring/engine.ts`, updated `docs/test-cases.json`, and the principal investigator's sign-off in `docs/review-register.md`.
 - **Open scoring and data questions get a register ID.** Never settle one quietly in code.
 - **Any claim about the CMAI or the research cites its source**: a manual page, a DOI or a register ID. Say when something is your inference.
 - **CMAI content is © Cohen-Mansfield**, used under non-commercial terms. Keep `NOTICE` accurate.
 
 ## Which work may start: two lanes
 
-| Lane                   | Covers                                                                                                                                                  | May start                                            |
-| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
-| **A. Build now**       | Bug fixes, tests, checks, CI, docs, and screens that only change how existing data is shown                                                             | Now                                                  |
-| **B. Needs Dr. Gupta** | Anything that changes a rating, adds or changes a stored field, adds sign-in or caregiver identity, sends data off the phone, or involves a real person | When its register row shows his sign-off with a date |
+| Lane                                    | Covers                                                                                                                                                  | May start                                              |
+| --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
+| **A. Build now**                        | Bug fixes, tests, checks, CI, docs, and screens that only change how existing data is shown                                                             | Now                                                    |
+| **B. Needs the principal investigator** | Anything that changes a rating, adds or changes a stored field, adds sign-in or caregiver identity, sends data off the phone, or involves a real person | When its register row shows their sign-off with a date |
 
 Work is lane A only if all four hold:
 
@@ -41,12 +41,12 @@ Never skip, weaken or delete a test to get a check green. Never push to `main`. 
 
 ## Who does what
 
-| Who                 | Does                                                                                                                                   |
-| ------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| Dr. Ajay Gupta (PI) | Signs off scoring rules, data location, IRB items and anything in the review register                                                  |
-| Devin Ferrell       | Maintainer. Marks pull requests ready, merges, changes GitHub settings, talks to Dr. Gupta                                             |
-| Shanmei Li          | Teammate. Review and merge rights once Dr. Gupta agrees (review packet E5)                                                             |
-| AI coding agents    | Draft changes and open draft pull requests. They never merge, never mark a pull request ready, never send anything outside the project |
+| Who                        | Does                                                                                                                                   |
+| -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| Principal investigator     | Signs off scoring rules, data location, IRB items and anything in the review register                                                  |
+| Maintainer (Devin Ferrell) | Marks pull requests ready, merges, changes GitHub settings, talks to the principal investigator                                        |
+| Teammate                   | Review and merge rights once the principal investigator agrees (review packet E5)                                                      |
+| AI coding agents           | Draft changes and open draft pull requests. They never merge, never mark a pull request ready, never send anything outside the project |
 
 A merge to `main` deploys to every installed phone (see `docs/process/runbook.md`). Treat every merge as a release.
 
