@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import cases from "../docs/test-cases.json";
 import {
+  addDays,
   appRatings,
   clusteredDays,
   DAY_MS,
@@ -10,6 +11,7 @@ import {
   scoreWindow,
   summarize,
   unloggedDays,
+  WINDOW_DAYS,
   WINDOW_MS,
   type Observation,
 } from "../src/scoring/engine";
@@ -160,6 +162,68 @@ describe("meaningful change between periods (spec section 6)", () => {
   it("never marks a move to or from code 8 or 9", () => {
     expect(meaningfulChanges([2, 8, 2])).toEqual([null, null, null]);
     expect(meaningfulChanges([9, 5, 4])).toEqual([null, null, null]);
+  });
+});
+
+describe("period lines to the millisecond", () => {
+  // A time typed on the log details sheet is a whole minute, so a log can sit exactly on a period line.
+  const end = addDays(windowStart, WINDOW_DAYS);
+  const count = (w: { items: { itemId: number; count: number }[] }) => w.items.find((i) => i.itemId === 4)!.count;
+
+  it("a log at the first instant of a period counts in it, and one at its last instant too", () => {
+    const obs = [windowStart, end - 1].map((at) => ({ itemId: 4, at }));
+    expect(count(scoreWindow(obs, windowStart, afterWindow))).toBe(2);
+  });
+
+  it("a log exactly on the line between two periods counts in the later one only", () => {
+    const [first, second] = scoreAllWindows([{ itemId: 4, at: end }], windowStart, end + DAY_MS);
+    expect(count(first)).toBe(0);
+    expect(count(second)).toBe(1);
+  });
+
+  it("a period is finished from the instant it ends, not a moment after", () => {
+    expect(scoreWindow([], windowStart, end - 1).provisional).toBe(true);
+    expect(scoreWindow([], windowStart, end).provisional).toBe(false);
+  });
+});
+
+describe("agitated, row by row (spec section 6.2, manual p.5 to 6)", () => {
+  const AGGRESSIVE = [3, 4, 7, 8, 9, 10, 14, 15, 25];
+  const PHYSICAL = [1, 2, 16, 22, 26, 29];
+  const VERBAL = [5, 6, 13, 18, 19];
+  /** `n` behaviors of the group at `rating`, every other behavior at 1. */
+  const with_ = (ids: number[], n: number, rating: number) =>
+    summarize(
+      Object.fromEntries(ITEMS.map((i) => [i.id, ids.indexOf(i.id) >= 0 && ids.indexOf(i.id) < n ? rating : 1])),
+    );
+
+  // [rating, how many behaviors at that rating are needed]: one fewer must not be enough.
+  const rows = {
+    aggressive: [AGGRESSIVE, [4, 1], [3, 2], [2, 3]],
+    physical: [PHYSICAL, [5, 1], [4, 2], [3, 3], [2, 4]],
+    verbal: [VERBAL, [5, 1], [4, 2], [3, 3], [2, 4]],
+  } as const;
+  for (const [group, [ids, ...criteria]] of Object.entries(rows) as [
+    keyof typeof rows,
+    (typeof rows)[keyof typeof rows],
+  ][]) {
+    for (const [rating, needed] of criteria as readonly (readonly [number, number])[]) {
+      it(`${group}: ${needed} at ${rating} is agitated, ${needed - 1} at ${rating} is not`, () => {
+        expect(with_([...ids], needed, rating).agitated[group]).toBe(true);
+        expect(with_([...ids], needed - 1, rating).agitated[group]).toBe(false);
+      });
+    }
+    it(`${group}: the other groups at 7 do not make it agitated`, () => {
+      const s = summarize(
+        Object.fromEntries(ITEMS.map((i) => [i.id, (ids as readonly number[]).includes(i.id) ? 1 : 7])),
+      );
+      expect(s.agitated[group]).toBe(false);
+    });
+  }
+
+  it("the nine behaviors in no group never make anyone agitated", () => {
+    const s = summarize(Object.fromEntries(ITEMS.map((i) => [i.id, i.group === "other" ? 7 : 1])));
+    expect(s.agitatedAny).toBe(false);
   });
 });
 

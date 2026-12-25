@@ -21,6 +21,26 @@ export interface ScoredWindow {
   elapsed: number; // days of the window that have ended
 }
 
+/**
+ * Everything the screens show for one patient, read and scored at `now`. Deleted logs are dropped
+ * here, before anything is counted or scored (spec section 5).
+ */
+export async function readCmaiData(patientId: string | null, now: number) {
+  // Archived patients (D-20) keep every record but leave every list.
+  const patients = (await db.patients.toArray()).filter(isActive).sort((a, b) => a.id.localeCompare(b.id));
+  const p = patients.find((x) => x.id === patientId);
+  const observations = p ? (await db.observations.where("patientId").equals(p.id).sortBy("at")).filter(isLive) : [];
+  const checkins = p ? await db.checkins.where("patientId").equals(p.id).toArray() : [];
+  const activity = [...observations.map((o) => o.at), ...checkins.map((c) => c.at)];
+  const windows: ScoredWindow[] = p
+    ? scoreAllWindows(observations, p.anchor, now).map((score) => {
+        const ratings = appRatings(score);
+        return { score, ratings, summary: summarize(ratings), ...unloggedDays(activity, score.windowStart, now) };
+      })
+    : [];
+  return { patients, observations, checkins, windows };
+}
+
 export function useCmaiData(patientId: string | null) {
   const [version, setVersion] = useState(0);
   const [patients, setPatients] = useState<Patient[]>([]);
@@ -35,24 +55,12 @@ export function useCmaiData(patientId: string | null) {
     let cancelled = false;
     (async () => {
       try {
-        // Archived patients (D-20) keep every record but leave every list.
-        const ps = (await db.patients.toArray()).filter(isActive);
-        const p = ps.find((x) => x.id === patientId);
-        const obs = p ? (await db.observations.where("patientId").equals(p.id).sortBy("at")).filter(isLive) : [];
-        const checks = p ? await db.checkins.where("patientId").equals(p.id).toArray() : [];
-        const now = Date.now();
-        const activity = [...obs.map((o) => o.at), ...checks.map((c) => c.at)];
-        const scored = p
-          ? scoreAllWindows(obs, p.anchor, now).map((score) => {
-              const ratings = appRatings(score);
-              return { score, ratings, summary: summarize(ratings), ...unloggedDays(activity, score.windowStart, now) };
-            })
-          : [];
+        const read = await readCmaiData(patientId, Date.now());
         if (!cancelled) {
-          setPatients(ps.sort((a, b) => a.id.localeCompare(b.id)));
-          setObservations(obs);
-          setCheckins(checks);
-          setWindows(scored);
+          setPatients(read.patients);
+          setObservations(read.observations);
+          setCheckins(read.checkins);
+          setWindows(read.windows);
           setLoadedFor(patientId);
           setError(null);
         }
