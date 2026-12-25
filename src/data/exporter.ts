@@ -20,6 +20,7 @@ import {
   scoreWindow,
   unloggedDays,
 } from "../scoring/engine";
+import { coverage, mergeSpans } from "../scoring/coverage";
 import { ITEMS } from "../scoring/items";
 import { study } from "../study/settings";
 import { db, isLive, SECRET_CAREGIVER_FIELDS, thisDevice, type Caregiver, type Watch } from "./db";
@@ -55,13 +56,6 @@ export function localIso(t: number, offsetMin: number | undefined): string {
 
 const DAY_FINAL_MS = 24 * 60 * 60 * 1000; // D-21: a period's ratings are final 24 hours after it ends
 
-/** Minutes of watching that fall inside [from, to). An open watch counts up to `now`. */
-function watchedMinutes(watches: Watch[], from: number, to: number, now: number) {
-  let ms = 0;
-  for (const w of watches) ms += Math.max(0, Math.min(w.end ?? now, to) - Math.max(w.start, from));
-  return Math.round(ms / 60_000);
-}
-
 export interface LabelRow {
   patientId: string;
   kind: "behavior" | "watched" | "unobserved";
@@ -85,17 +79,8 @@ export function labelRows(
   watches: Watch[],
   now: number,
 ): LabelRow[] {
-  // Merge overlapping watches so two caregivers watching at once count once.
-  const spans = watches
-    .map((w) => [w.start, Math.min(w.end ?? now, now)] as [number, number])
-    .filter(([a, b]) => b > a)
-    .sort((x, y) => x[0] - y[0]);
-  const merged: [number, number][] = [];
-  for (const sp of spans) {
-    const last = merged[merged.length - 1];
-    if (last && sp[0] <= last[1]) last[1] = Math.max(last[1], sp[1]);
-    else merged.push([...sp]);
-  }
+  // Overlapping watches are merged, so two caregivers watching at once count once.
+  const merged = mergeSpans(watches, now);
   const rows: LabelRow[] = [];
   for (let day = localMidnight(anchor); day < now; day = addDays(day, 1)) {
     const end = Math.min(addDays(day, 1), now);
@@ -224,12 +209,13 @@ export async function buildExport(now = Date.now()) {
             exportedAt,
             now - w.windowEnd > DAY_FINAL_MS,
             study.watchingHours
-              ? watchedMinutes(
+              ? // Two caregivers watching at once count once (D-25), as in the label file and on Today.
+                coverage(
                   watches.filter((x) => x.patientId === p.id),
                   w.windowStart,
                   w.windowEnd,
                   now,
-                )
+                ).watchedMinutes
               : "",
           ]
         : [];

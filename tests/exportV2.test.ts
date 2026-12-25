@@ -181,6 +181,15 @@ describe("labels.csv", () => {
     expect(out.scoresCsv.split("\n")[1]).toMatch(/,true,60$/); // period 1 final; 60 minutes watched
   });
 
+  it("two caregivers watching at once count once in watched_minutes, as in the label file (D-25, F-72)", async () => {
+    await db.watches.add(W(ANCHOR + 3600_000, ANCHOR + 3 * 3600_000));
+    await db.watches.add({ ...W(ANCHOR + 2 * 3600_000, ANCHOR + 4 * 3600_000), by: "C-02" });
+    const out = await ex.buildExport(NOW);
+    expect(out.scoresCsv.split("\n")[1]).toMatch(/,180$/); // 1:00 to 4:00, not 2 + 2 hours
+    const watched = out.labelsCsv.split("\n").filter((l) => l.startsWith("P-01,watched,"));
+    expect(watched).toHaveLength(1);
+  });
+
   it("handles old logs, open watches, ended behaviors and unfinished ratings", async () => {
     await db.observations.add({ patientId: "P-01", itemId: 3, at: ANCHOR + 5, loggedAt: ANCHOR + 5 }); // a version 3 log: no offset, no caregiver
     await db.observations.add({
