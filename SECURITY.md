@@ -11,5 +11,7 @@ This repository holds made-up data only. If you ever see something that looks li
 ## What the app does with data
 
 - Logs stay in the phone's browser storage (IndexedDB) until someone presses Export.
-- Patients are pseudonymous codes, never names.
-- The app has no server, accounts, analytics or third-party scripts.
+- Patients are codes, not names. The app asks for a code and cannot check that one is not a name.
+- The app that phones run has no server, accounts, analytics or third-party scripts, and its page policy lets its scripts call its own address only.
+- The export files are plain, unencrypted files. Whoever has one can read it.
+- The threat model is `docs/security/threat-model.md`.
