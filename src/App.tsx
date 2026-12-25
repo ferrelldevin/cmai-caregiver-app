@@ -157,7 +157,7 @@ export default function App() {
     }
     window.scrollTo({ top: 0 });
     mainRef.current?.focus({ preventScroll: true });
-  }, [screen, route.page]);
+  }, [screen, route.page, route.day]);
 
   // Caregiver profiles (R2, plan 5.2): only with the switch on. Who is logging is remembered on
   // this phone; every new record carries their code. Nothing here ever stands between a caregiver
@@ -320,7 +320,7 @@ export default function App() {
     if (id !== tab) return setTab(id);
     // Tapping the tab you are on: leave a Data page, or go back to the top (iOS convention).
     if (route.page) return back();
-    if (route.day) return go(weeksRoute(patientId));
+    if (route.day) return go(weeksOf(route.day));
     window.scrollTo({
       top: 0,
       behavior: window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
@@ -328,6 +328,14 @@ export default function App() {
   }
 
   const shown: Tab = hasPatient ? tab : "data";
+  // An earlier day opened from Two weeks (F-77). Today's own address, or a day still to come, is
+  // not one: it shows Two weeks. Leaving the day goes to the period that holds it, so a reload
+  // on the day does not lose the place.
+  const earlierDay = route.day !== undefined && route.day < localMidnight(Date.now()) ? route.day : undefined;
+  const weeksOf = (day: number) => {
+    const i = windows.findIndex((w) => day >= w.score.windowStart && day < w.score.windowEnd);
+    return i < 0 ? weeksRoute(patientId) : { tab: "twoweeks" as const, page: null, period: i + 1 };
+  };
   const current = patients.find((p) => p.id === patientId);
 
   const pos = current ? patientPosition(current.anchor, Date.now()) : null;
@@ -489,7 +497,7 @@ export default function App() {
             ? "Two-week rating"
             : shown === "data" && route.page
               ? PAGE_TITLES[route.page]
-              : shown === "twoweeks" && route.day
+              : shown === "twoweeks" && earlierDay
                 ? "Logs for one day"
                 : TABS.find((t) => t.id === shown)!.title}
           {current ? `, ${current.id}` : ""}
@@ -584,16 +592,16 @@ export default function App() {
             onChange={refresh}
             initialsOf={study.caregiverProfiles ? initialsOf : undefined}
           />
-        ) : shown === "twoweeks" && route.day ? (
+        ) : shown === "twoweeks" && earlierDay ? (
           <TodayScreen
-            key={route.day}
+            key={earlierDay}
             patientId={patientId!}
             observations={observations}
             checkins={checkins}
             onChange={refresh}
             initialsOf={study.caregiverProfiles ? initialsOf : undefined}
-            day={route.day}
-            onBack={() => go(weeksRoute(patientId))}
+            day={earlierDay}
+            onBack={() => go(weeksOf(earlierDay))}
           />
         ) : loaded && !error ? (
           <TwoWeeksScreen

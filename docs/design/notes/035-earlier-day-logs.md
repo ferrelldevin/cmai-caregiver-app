@@ -21,7 +21,8 @@ Design note 030 (F-65): open, tap, done. Nothing is added to Log, and nothing is
 ## What it does
 
 - Two weeks, "Logs per day": the list shows days of the chosen period with one or more logs, except today (today's logs are on Today). Any period can be chosen, so any day since the first is in reach.
-- A day opens at its own address, `#/day/<start>`, with the Two weeks tab still marked. Reload keeps it; the back gesture, the "Two weeks" button and a tap on the Two weeks tab return to the period it was opened from. Switching resident leaves it.
+- A day opens at its own address, `#/day/<start>`, with the Two weeks tab still marked. Reload keeps it. The back gesture, the "Two weeks" button and a tap on the Two weeks tab return to the period that holds the day, also after a reload. Switching resident leaves it. Today's own date or a day still to come at that address shows Two weeks.
+- Opening a day starts at the top of the page with focus on it, like any other screen change.
 - The day view is the Today screen given a day: the date, the three figures, logs by hour, and one row per behavior that opens to its logs with Edit.
 - Edit is the same log details sheet. A time can be moved, the behavior corrected, what happened before changed, and the log removed. Removing still asks for a reason and a confirm, and offers Undo. Every change is kept in the log's history with a new revision, as on Today.
 - Not offered on an earlier day: the "Nothing to log today" check-in, the watching strip and band, and "It stopped" (it stamps the present moment).
@@ -36,12 +37,18 @@ Design note 030 (F-65): open, tap, done. Nothing is added to Log, and nothing is
 
 1. On Two weeks, a finished period with logs offers "Fix a log from one of these days"; a day's button names the date and its count. `e2e/twoweeks.cjs`.
 2. The day opens at `#/day/<start>`, shows the same count as its button, keeps the Two weeks tab marked, and survives a reload. Same check.
-3. An earlier day offers no "Nothing to log" button and no "It stopped". Same check.
+3. An earlier day offers no "Nothing to log" button, no watching strip and no "It stopped". By reading the code only: the caregiver-build check cannot show it, and no lab-build check was added.
 4. Removing a log there asks for a reason before Delete is enabled; after it the day's count drops by one and Undo is offered. Same check.
-5. Back returns to Two weeks on the same period, and the day's row counts one fewer. Same check.
+5. After a reload on the day, the "Two weeks" button returns to the period that holds the day, and the day's row counts one fewer. Same check.
 6. A malformed day address is treated as unknown. `tests/route.test.ts`.
 7. Log and Today are unchanged: their checks and screenshot baselines pass untouched.
 
 ## Limits
+
+- A typed clock time later than the time the log was made means the day before, as on Today (`fromClock`). On an earlier day that moves the log off the day being viewed, and the sheet does not say which date it now has.
+- Lab build: a stretch that began before midnight cannot be given an end after midnight from the sheet (`endFromClock` uses the start's date). The fault is older than this change; this change makes such logs reachable.
+- If the log was removed on another screen meanwhile, the message says "check Today", which is the wrong place here.
+
+These three came from the independent review and are not fixed here.
 
 Headless Chromium on Linux with made-up data. Not tried on a real phone, in Safari or with a screen reader. The line under the chart is one more thing on Two weeks; if Devin would rather not have it, the commit reverts cleanly.
