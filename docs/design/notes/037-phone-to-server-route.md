@@ -4,7 +4,7 @@
 
 ## Problem
 
-The lab server (F-62, note 023) and the app's send switch (F-63, note 024) work when the browser and the server are on the same computer. A phone cannot use them, for three reasons:
+The lab server (draft pull request 109, note 023) and the app's send switch (draft pull request 110, note 024) work when the browser and the server are on the same computer. A phone cannot use them, for three reasons:
 
 1. The app page is HTTPS, and a browser blocks an HTTPS page from calling a plain `http://` address on another machine (mixed content). The one exception is the device's own loopback address, and on a phone that is the phone, not the desktop. The server speaks plain HTTP, published on the desktop's `127.0.0.1:8787`.
 2. Only the caregiver build is published (GitHub Pages). No phone can open the lab build.
