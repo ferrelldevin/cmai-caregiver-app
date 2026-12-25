@@ -8,7 +8,7 @@ A sensor model that flags possible agitation will sometimes be wrong. A review o
 
 ## The cost to the caregiver
 
-Every other choice in the app keeps questions after the tap and optional (design note 030). This one interrupts, and it is new work that the caregiver did not start. It should not be built until someone can say how often it would ask.
+Almost every choice in the app keeps questions after the tap and optional (design note 030; the four-hour watching question is one the app raises itself). This one interrupts, and it is new work that the caregiver did not start. It should not be built until someone can say how often it would ask.
 
 ## Shape, if it is ever built
 
@@ -18,13 +18,13 @@ The prompt, one line with three buttons:
 
 Stored for each prompt:
 
-| Field       | Meaning                                       |
-| ----------- | --------------------------------------------- |
-| Flag ID     | Which sensor flag asked                       |
-| Shown at    | When the prompt appeared                      |
-| Answer      | Yes, no, not sure, or empty if never answered |
-| Answered at | When                                          |
-| By          | Caregiver code                                |
+| Field       | Meaning                      |
+| ----------- | ---------------------------- |
+| Flag ID     | Which sensor flag asked      |
+| Shown at    | When the prompt appeared     |
+| Answer      | Yes, no, not sure, or missed |
+| Answered at | When                         |
+| By          | Caregiver code               |
 
 ## What it must never do
 
@@ -35,7 +35,7 @@ Stored for each prompt:
 
 ## Open before any build
 
-None of these is settled here.
+None of these is settled here. Step 7.1 asked for the prompt, the stored fields and the limits; the rest of this note is a proposal.
 
 - Where the flag comes from and how it reaches the phone (server, P-03, P-04; design note 020).
 - Whether an app in a care setting may prompt staff (the principal investigator, IRB).
