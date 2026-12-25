@@ -1,5 +1,5 @@
 // End-to-end flow on the production build: logging, details, the Today tab (where logs are fixed), Data pages, backup and restore, delete with a reason, offline reload. usage: node e2e/flows.cjs URL OUTDIR
-const { engine } = require("./browser.cjs");
+const { engine, onConsoleError } = require("./browser.cjs");
 const fs = require("fs");
 const [URL, OUT] = process.argv.slice(2);
 const ok = (c, m) => { if (!c) throw new Error("FAIL: " + m); console.log("  ok", m); };
@@ -19,7 +19,7 @@ const stored = (p) => p.evaluate(() => new Promise((res) => {
   const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, acceptDownloads: true, timezoneId: "UTC" });
   const p = await ctx.newPage();
   await p.clock.install({ time: midday });
-  const errs = []; p.on("pageerror", (e) => errs.push(e.message)); p.on("console", (m) => m.type() === "error" && errs.push(m.text()));
+  const errs = []; p.on("pageerror", (e) => errs.push(e.message)); onConsoleError(p, errs);
   await p.goto(URL);
   await p.getByRole("heading", { name: "Welcome to CMAI Tracker" }).waitFor();
   ok(true, "first run shows welcome");

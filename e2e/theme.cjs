@@ -1,12 +1,12 @@
 // Theme checks: Display settings (the only theme control since design note 008), no wrong-theme flash, Match phone follows the phone. usage: node e2e/theme.cjs URL OUTDIR
-const { engine } = require("./browser.cjs");
+const { engine, onConsoleError } = require("./browser.cjs");
 const [URL, OUT] = process.argv.slice(2);
 const ok = (c, m) => { if (!c) throw new Error("FAIL: " + m); console.log("  ok", m); };
 (async () => {
   const b = await engine.launch({ executablePath: process.env.CHROME || undefined });
   const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, colorScheme: "light", deviceScaleFactor: 2 });
   const p = await ctx.newPage();
-  const errs = []; p.on("pageerror", (e) => errs.push(e.message)); p.on("console", (m) => m.type() === "error" && errs.push(m.text()));
+  const errs = []; p.on("pageerror", (e) => errs.push(e.message)); onConsoleError(p, errs);
   // First paint: the theme attribute must exist before the app's script runs.
   await ctx.addInitScript(() => document.addEventListener("readystatechange", () => { if (document.readyState === "interactive") window.__firstTheme = document.documentElement.dataset.theme; }, { once: true }));
   await p.goto(URL);

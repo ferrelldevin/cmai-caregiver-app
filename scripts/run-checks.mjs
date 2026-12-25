@@ -30,6 +30,7 @@ const CHECKS = [
   { name: "today", file: "e2e/today.cjs" },
   { name: "twoweeks", file: "e2e/twoweeks.cjs" },
   { name: "rollover", file: "e2e/rollover.cjs" },
+  { name: "small phone", file: "e2e/small-phone.cjs" },
   { name: "screenshots", file: "e2e/screenshots.cjs" },
   { name: "accessibility", file: "docs/audits/axe-run.cjs", out: "axe-wcag22aa.json" },
 ];

@@ -342,25 +342,28 @@ export function TodayScreen({ patientId, observations, checkins, onChange, initi
         </>
       )}
 
-      {deleted && (
-        <div className="snackbar" role="status">
-          <Icon name="trash" size={22} className="snackbar-icon" />
-          <span className="snackbar-text">
-            <b className="snackbar-title">
-              <span className="sr">Deleted: </span>
-              {SHORT_NAMES[deleted.itemId]}
-            </b>
-            <span className="snackbar-meta">
-              Deleted · {deleted.patientId} · {timeOfDay(deleted.at)}
+      {/* Always in the page, so a screen reader hears what arrives in it (F-93). */}
+      <div role="status">
+        {deleted && (
+          <div className="snackbar">
+            <Icon name="trash" size={22} className="snackbar-icon" />
+            <span className="snackbar-text">
+              <b className="snackbar-title">
+                <span className="sr">Deleted: </span>
+                {SHORT_NAMES[deleted.itemId]}
+              </b>
+              <span className="snackbar-meta">
+                Deleted · {deleted.patientId} · {timeOfDay(deleted.at)}
+              </span>
             </span>
-          </span>
-          <span className="snackbar-actions">
-            <button className="snackbar-btn" onClick={undoDelete}>
-              Undo
-            </button>
-          </span>
-        </div>
-      )}
+            <span className="snackbar-actions">
+              <button className="snackbar-btn" onClick={undoDelete}>
+                Undo
+              </button>
+            </span>
+          </div>
+        )}
+      </div>
 
       <LogSheet
         obs={editing?.obs ?? null}

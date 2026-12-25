@@ -430,70 +430,72 @@ export function LogScreen({ patientId, observations, onChange, ratingsDue = [], 
       </button>
       <p className="hint defs-hint">Or hold a tile to read about that one.</p>
 
-      {toast && (
-        <div
-          className={stoppable(toast) ? "snackbar three" : "snackbar"}
-          role="status"
-          onPointerEnter={() => setHeld(true)}
-          onPointerLeave={() => setHeld(false)}
-          onFocus={() => setHeld(true)}
-          onBlur={(e) => {
-            if (!e.currentTarget.contains(e.relatedTarget as Node)) setHeld(false);
-          }}
-        >
-          <Icon name={toast.kind === "logged" ? "checkCircle" : "trash"} size={22} className="snackbar-icon" />
-          <span className="snackbar-text">
-            <b className="snackbar-title">
-              <span className="sr">{toast.kind === "logged" ? "Logged: " : "Deleted: "}</span>
-              {SHORT_NAMES[toast.obs.itemId]}
-            </b>
-            <span className="snackbar-meta">
-              {toast.kind === "deleted" && "Deleted · "}
-              {toast.obs.patientId} · {timeOfDay(toast.obs.at)}
-              {toast.obs.approx ? " (about)" : ""}
-              {toast.obs.endedAt !== undefined ? ` to ${timeOfDay(toast.obs.endedAt)}` : ""}
-            </span>
-          </span>
-          <span className="snackbar-actions">
-            {stoppable(toast) && (
-              <button className="snackbar-btn" onClick={() => stopped(toast.obs)}>
-                It stopped
-              </button>
-            )}
-            {toast.kind === "logged" && (
-              <button className="snackbar-btn" onClick={(e) => edit(toast.obs, e)}>
-                Edit
-              </button>
-            )}
-            <button className="snackbar-btn" onClick={undo}>
-              Undo
-            </button>
-          </span>
-          {toast.kind === "logged" && (
-            <div className="snackbar-when" role="group" aria-label="When did it happen?">
-              <span className="snackbar-when-label" aria-hidden="true">
-                When?
+      {/* Always in the page, so a screen reader hears what arrives in it (F-93). */}
+      <div role="status">
+        {toast && (
+          <div
+            className={stoppable(toast) ? "snackbar three" : "snackbar"}
+            onPointerEnter={() => setHeld(true)}
+            onPointerLeave={() => setHeld(false)}
+            onFocus={() => setHeld(true)}
+            onBlur={(e) => {
+              if (!e.currentTarget.contains(e.relatedTarget as Node)) setHeld(false);
+            }}
+          >
+            <Icon name={toast.kind === "logged" ? "checkCircle" : "trash"} size={22} className="snackbar-icon" />
+            <span className="snackbar-text">
+              <b className="snackbar-title">
+                <span className="sr">{toast.kind === "logged" ? "Logged: " : "Deleted: "}</span>
+                {SHORT_NAMES[toast.obs.itemId]}
+              </b>
+              <span className="snackbar-meta">
+                {toast.kind === "deleted" && "Deleted · "}
+                {toast.obs.patientId} · {timeOfDay(toast.obs.at)}
+                {toast.obs.approx ? " (about)" : ""}
+                {toast.obs.endedAt !== undefined ? ` to ${timeOfDay(toast.obs.endedAt)}` : ""}
               </span>
-              {WHEN_CHIPS.map((c) => (
-                <button
-                  key={c.label}
-                  type="button"
-                  className="when-chip"
-                  aria-pressed={whenMinutes(toast.obs) === c.minutes}
-                  onClick={() => moveTime(c.minutes)}
-                >
-                  {c.label}
+            </span>
+            <span className="snackbar-actions">
+              {stoppable(toast) && (
+                <button className="snackbar-btn" onClick={() => stopped(toast.obs)}>
+                  It stopped
                 </button>
-              ))}
-            </div>
-          )}
-          {whenError?.id === toast.obs.id && (
-            <p className="snackbar-when-error" role="alert">
-              {whenError.message}
-            </p>
-          )}
-        </div>
-      )}
+              )}
+              {toast.kind === "logged" && (
+                <button className="snackbar-btn" onClick={(e) => edit(toast.obs, e)}>
+                  Edit
+                </button>
+              )}
+              <button className="snackbar-btn" onClick={undo}>
+                Undo
+              </button>
+            </span>
+            {toast.kind === "logged" && (
+              <div className="snackbar-when" role="group" aria-label="When did it happen?">
+                <span className="snackbar-when-label" aria-hidden="true">
+                  When?
+                </span>
+                {WHEN_CHIPS.map((c) => (
+                  <button
+                    key={c.label}
+                    type="button"
+                    className="when-chip"
+                    aria-pressed={whenMinutes(toast.obs) === c.minutes}
+                    onClick={() => moveTime(c.minutes)}
+                  >
+                    {c.label}
+                  </button>
+                ))}
+              </div>
+            )}
+            {whenError?.id === toast.obs.id && (
+              <p className="snackbar-when-error" role="alert">
+                {whenError.message}
+              </p>
+            )}
+          </div>
+        )}
+      </div>
 
       <DefinitionsSheet open={defs} onClose={() => setDefs(null)} />
 

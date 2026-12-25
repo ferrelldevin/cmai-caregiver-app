@@ -1,13 +1,13 @@
 // Patient switcher checks: sheet contents, keyboard and Esc, backdrop, confirmation, search, Manage patients.
 // usage: node e2e/patient-switcher.cjs URL OUTDIR
-const { engine } = require("./browser.cjs");
+const { engine, onConsoleError } = require("./browser.cjs");
 const [URL, OUT] = process.argv.slice(2);
 const ok = (c, m) => { if (!c) throw new Error("FAIL: " + m); console.log("  ok", m); };
 (async () => {
   const b = await engine.launch({ executablePath: process.env.CHROME || undefined });
   const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
   const p = await ctx.newPage();
-  const errs = []; p.on("pageerror", (e) => errs.push(e.message)); p.on("console", (m) => m.type() === "error" && errs.push(m.text()));
+  const errs = []; p.on("pageerror", (e) => errs.push(e.message)); onConsoleError(p, errs);
   const banner = () => p.getByRole("button", { name: /Choose patient$/ });
   const sheet = () => p.getByRole("dialog", { name: "Choose patient" });
   const shot = (n) => p.waitForTimeout(300).then(() => p.screenshot({ path: `${OUT}/${n}.png` }));

@@ -6,7 +6,12 @@ const { engine } = require("./browser.cjs");
 const fs = require("fs");
 const axeSource = fs.readFileSync(require.resolve("axe-core/axe.min.js"), "utf8");
 const [URL, OUT] = process.argv.slice(2);
-const ok = (c, m) => { if (!c) throw new Error("FAIL: " + m); console.log("  ok", m); };
+let last = "start";
+const at = (step) => { last = step; };
+const ok = (c, m) => { if (!c) throw new Error("FAIL: " + m); at(m); console.log("  ok", m); };
+// A step that never returns (a database call in the page has no timeout) is named here, before the
+// runner's 10-minute limit kills the script without saying where it was.
+setTimeout(() => { console.error(`FAIL: stuck for 8 minutes after: ${last}`); process.exit(1); }, 8 * 60_000).unref();
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 
 async function axe(p, name) {
@@ -19,19 +24,23 @@ const heading = (p, name) => p.getByRole("heading", { name }).waitFor();
 
 // The app's own database, opened at whatever version it is.
 const idb = (p, fn, arg) => p.evaluate(([src, a]) => new Promise((resolve, reject) => {
+  console.log("idb: opening");
   const req = indexedDB.open("cmai-tracker");
   req.onerror = () => reject(req.error);
-  req.onsuccess = () => { const db = req.result; (0, eval)(src)(db, a).then((r) => { db.close(); resolve(r); }, reject); };
+  req.onblocked = () => reject(new Error("the database open was blocked"));
+  req.onsuccess = () => { console.log("idb: open"); const db = req.result; (0, eval)(src)(db, a).then((r) => { db.close(); resolve(r); }, reject); };
 }), [fn.toString(), arg]);
 
 // P-01 whose period 1 ended yesterday, JM (C-01) signed in, and 20 made-up Hitting logs by JM in period 1.
 async function setUp(p) {
+  at("opening the app");
   await p.goto(URL);
   await p.getByRole("button", { name: "Add a patient" }).click();
   await p.getByLabel("New patient code").fill("P-01"); await p.keyboard.press("Enter");
   await p.locator(".cg-chip").click();
   await p.getByLabel("Caregiver initials").fill("JM"); await p.keyboard.press("Enter");
   await p.locator(".cg-chip", { hasText: "JM" }).waitFor();
+  at("seeding period 1 in IndexedDB");
   await idb(p, (db) => new Promise((resolve, reject) => {
     const tx = db.transaction(["patients", "observations"], "readwrite");
     const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - 15);
@@ -42,8 +51,9 @@ async function setUp(p) {
       const at = anchor + (i % 13) * 86400000 + 9 * 3600000 + i * 60000;
       tx.objectStore("observations").add({ patientId: "P-01", itemId: 7, at, loggedAt: at, by: "C-01", uid: crypto.randomUUID() });
     }
-    tx.oncomplete = () => resolve(); tx.onerror = () => reject(tx.error);
+    tx.oncomplete = () => resolve(); tx.onerror = () => reject(tx.error); tx.onabort = () => reject(tx.error ?? new Error("the seed was aborted"));
   }));
+  at("reloading after the seed");
   await p.reload();
   await p.locator("nav.tabs button", { hasText: "Log" }).click();
 }
@@ -53,6 +63,7 @@ async function setUp(p) {
   const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, bypassCSP: true });
   const p = await ctx.newPage();
   const errs = []; p.on("pageerror", (e) => errs.push(e.message));
+  p.on("console", (m) => m.text().startsWith("idb: ") && at(`seeding, ${m.text()}`));
   await setUp(p);
 
   // Due, but never in the way of a log.

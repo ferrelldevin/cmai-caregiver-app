@@ -353,7 +353,7 @@ export function DataScreen({
         {page === "caregivers" && caregivers?.page}
         {page === "backup" && (
           <section className="card backup" aria-label="Backup and export">
-            <h3 className="form-label">Backup</h3>
+            <h2 className="form-label">Backup</h2>
             <p className="muted">
               Everything on this phone in one file. Restore it here or on another phone; logs already there are kept,
               not doubled.
@@ -422,7 +422,7 @@ export function DataScreen({
             <p className="muted">
               Last export: <b>{lastExport ? `${ago(lastExport)} (${shortDate(lastExport)})` : "never"}</b>
             </p>
-            <h3 className="form-label">For the research team</h3>
+            <h2 className="form-label">For the research team</h2>
             <p className="muted">
               Spreadsheets that open in Excel. Logs: one row per logged behavior. Scores: one row per patient, period
               and behavior.
