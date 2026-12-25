@@ -362,6 +362,7 @@ input[type="checkbox"] {
   padding-top: env(safe-area-inset-top);
   background: color-mix(in srgb, var(--surface) 90%, var(--res, var(--accent)));
   border-bottom: 2px solid var(--res, var(--accent));
+  /* Before Safari 18.4 a container also holds position: fixed children, so none may sit inside. */
   container-type: inline-size;
 }
 .brand {
@@ -1794,7 +1795,8 @@ input[type="checkbox"].switch:checked::after {
 }
 .choice-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(calc(var(--fs-sm) * 8), 1fr));
+  /* Two across, or one when larger text needs the room. */
+  grid-template-columns: repeat(auto-fit, minmax(max(calc(var(--fs-sm) * 8), (100% - var(--s2)) / 2), 1fr));
   gap: var(--s2);
 }
 .choice {

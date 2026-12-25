@@ -90,12 +90,15 @@ export function Sheet({
   const body = useRef<HTMLDivElement>(null);
   const drag = useRef<{ y: number; t: number; dy: number; moved: boolean } | null>(null);
   const justDragged = useRef(false);
+  // Read at close, when a caller has often already forgotten how the sheet was opened.
+  const openedByKey = useRef(false);
   const titleId = useId();
 
   useEffect(() => {
     const d = dialog.current;
     if (!d) return;
     if (open && !d.open) {
+      openedByKey.current = viaKeyboard;
       d.showModal();
       // Set the starting focus ourselves; showModal() would otherwise pick the first button.
       // Safari draws the focus ring on any button focused by script, so after a tap the
@@ -108,7 +111,7 @@ export function Sheet({
       // close() hands focus back to what had it before. After a tap, don't let WebKit draw a
       // keyboard focus ring there (F-14); the focus itself stays, for screen readers.
       const back = document.activeElement;
-      if (!viaKeyboard && back instanceof HTMLElement && back !== document.body) {
+      if (!openedByKey.current && back instanceof HTMLElement && back !== document.body) {
         back.blur();
         back.focus({ preventScroll: true, focusVisible: false } as FocusOptions);
       }

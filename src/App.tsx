@@ -384,9 +384,45 @@ export default function App() {
       )}
 
       {hasPatient && current && (
-        <div className="pin" ref={pinRef} data-res={residentColor(current.id)}>
-          {study.caregiverProfiles ? (
-            <div className="pin-row">
+        <>
+          <div className="pin" ref={pinRef} data-res={residentColor(current.id)}>
+            {study.caregiverProfiles ? (
+              <div className="pin-row">
+                <button
+                  className={switched ? "pt-banner switched" : "pt-banner"}
+                  aria-haspopup="dialog"
+                  onClick={(e) => openSwitcher(e.detail === 0)}
+                >
+                  <PatientAvatar id={current.id} />
+                  <span className="pt-id">
+                    <b>{current.id}</b>
+                    {current.demo && <span className="tag">demo</span>}
+                    <span className="pt-meta">
+                      {tab === "twoweeks" ? "Current: " : ""}
+                      {periodLine}
+                    </span>
+                  </span>
+                  <span className="pt-switch" aria-hidden>
+                    <Icon name="swap" size={18} /> {patients.length > 1 ? "Switch" : "Patients"}
+                  </span>
+                  <span className="sr">Choose patient</span>
+                </button>
+                <button
+                  className={me ? "cg-chip" : "cg-chip none"}
+                  aria-haspopup="dialog"
+                  aria-label={
+                    me ? `${me.initials}, logging as ${me.id}. Switch caregiver` : "Who? Choose who is logging"
+                  }
+                  onClick={(e) => {
+                    if (!caregivers.length) return go({ tab: "data", page: "caregivers" });
+                    setChoosingWhoByKey(e.detail === 0);
+                    setChoosingWho(true);
+                  }}
+                >
+                  {me ? me.initials : "Who?"}
+                </button>
+              </div>
+            ) : (
               <button
                 className={switched ? "pt-banner switched" : "pt-banner"}
                 aria-haspopup="dialog"
@@ -406,40 +442,8 @@ export default function App() {
                 </span>
                 <span className="sr">Choose patient</span>
               </button>
-              <button
-                className={me ? "cg-chip" : "cg-chip none"}
-                aria-haspopup="dialog"
-                aria-label={me ? `${me.initials}, logging as ${me.id}. Switch caregiver` : "Who? Choose who is logging"}
-                onClick={(e) => {
-                  if (!caregivers.length) return go({ tab: "data", page: "caregivers" });
-                  setChoosingWhoByKey(e.detail === 0);
-                  setChoosingWho(true);
-                }}
-              >
-                {me ? me.initials : "Who?"}
-              </button>
-            </div>
-          ) : (
-            <button
-              className={switched ? "pt-banner switched" : "pt-banner"}
-              aria-haspopup="dialog"
-              onClick={(e) => openSwitcher(e.detail === 0)}
-            >
-              <PatientAvatar id={current.id} />
-              <span className="pt-id">
-                <b>{current.id}</b>
-                {current.demo && <span className="tag">demo</span>}
-                <span className="pt-meta">
-                  {tab === "twoweeks" ? "Current: " : ""}
-                  {periodLine}
-                </span>
-              </span>
-              <span className="pt-switch" aria-hidden>
-                <Icon name="swap" size={18} /> {patients.length > 1 ? "Switch" : "Patients"}
-              </span>
-              <span className="sr">Choose patient</span>
-            </button>
-          )}
+            )}
+          </div>
           <p className={notice ? "switch-notice on" : "switch-notice"} role="status">
             {notice && (
               <>
@@ -447,7 +451,7 @@ export default function App() {
               </>
             )}
           </p>
-        </div>
+        </>
       )}
 
       {error && (
