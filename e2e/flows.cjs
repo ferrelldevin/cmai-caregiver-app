@@ -216,6 +216,10 @@ const stored = (p) => p.evaluate(() => new Promise((res) => {
   ok(/Backup due\. Never exported/.test(await p.getByRole("link", { name: /Backup and export/ }).innerText()), "Settings says in words that a backup is due and was never made");
   await p.getByRole("link", { name: /Backup and export/ }).click();
   await p.getByRole("button", { name: "Download backup" }).waitFor(); ok(true, "and the row opens the backup page");
+  // A spreadsheet cannot be restored, so saving one is not a backup: the reminder stays (F-73)
+  const csvOnly = p.waitForEvent("download"); await p.getByRole("button", { name: "Scores CSV" }).click(); await csvOnly;
+  await p.getByText("CSV saved.").waitFor();
+  ok(/Last export: never/.test(await p.locator("main").innerText()) && (await p.getByRole("button", { name: "Settings backup due", exact: true }).count()) === 1, "a CSV alone does not clear the backup reminder");
   await p.locator("nav.tabs button", { hasText: "Log" }).click();
   // data: demo, export, restore, delete patient
   await p.locator("nav.tabs button", { hasText: "Settings" }).click();
