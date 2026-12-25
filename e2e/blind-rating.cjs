@@ -6,7 +6,12 @@ const { engine } = require("./browser.cjs");
 const fs = require("fs");
 const axeSource = fs.readFileSync(require.resolve("axe-core/axe.min.js"), "utf8");
 const [URL, OUT] = process.argv.slice(2);
-const ok = (c, m) => { if (!c) throw new Error("FAIL: " + m); console.log("  ok", m); };
+let last = "start";
+const at = (step) => { last = step; };
+const ok = (c, m) => { if (!c) throw new Error("FAIL: " + m); at(m); console.log("  ok", m); };
+// A step that never returns (a database call in the page has no timeout) is named here, before the
+// runner's 10-minute limit kills the script without saying where it was.
+setTimeout(() => { console.error(`FAIL: stuck for 8 minutes after: ${last}`); process.exit(1); }, 8 * 60_000).unref();
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 
 async function axe(p, name) {
@@ -26,12 +31,14 @@ const idb = (p, fn, arg) => p.evaluate(([src, a]) => new Promise((resolve, rejec
 
 // P-01 whose period 1 ended yesterday, JM (C-01) signed in, and 20 made-up Hitting logs by JM in period 1.
 async function setUp(p) {
+  at("opening the app");
   await p.goto(URL);
   await p.getByRole("button", { name: "Add a patient" }).click();
   await p.getByLabel("New patient code").fill("P-01"); await p.keyboard.press("Enter");
   await p.locator(".cg-chip").click();
   await p.getByLabel("Caregiver initials").fill("JM"); await p.keyboard.press("Enter");
   await p.locator(".cg-chip", { hasText: "JM" }).waitFor();
+  at("seeding period 1 in IndexedDB");
   await idb(p, (db) => new Promise((resolve, reject) => {
     const tx = db.transaction(["patients", "observations"], "readwrite");
     const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - 15);
@@ -44,6 +51,7 @@ async function setUp(p) {
     }
     tx.oncomplete = () => resolve(); tx.onerror = () => reject(tx.error);
   }));
+  at("reloading after the seed");
   await p.reload();
   await p.locator("nav.tabs button", { hasText: "Log" }).click();
 }

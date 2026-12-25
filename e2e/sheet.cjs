@@ -1,6 +1,6 @@
 // Sheet behavior on a phone: the page behind stays still, a swipe down closes, "Other" takes a note,
 // the time reads as tappable. usage: node e2e/sheet.cjs URL OUTDIR
-const { engine } = require("./browser.cjs");
+const { engine, onConsoleError } = require("./browser.cjs");
 const [URL, OUT] = process.argv.slice(2);
 const ok = (c, m) => { if (!c) throw new Error("FAIL: " + m); console.log("  ok", m); };
 (async () => {
@@ -14,7 +14,7 @@ const ok = (c, m) => { if (!c) throw new Error("FAIL: " + m); console.log("  ok"
     window.__keyboard = (kb) => { vv.height = innerHeight - kb; vv.dispatchEvent(new Event("resize")); };
   });
   const p = await ctx.newPage();
-  const errs = []; p.on("pageerror", (e) => errs.push(e.message)); p.on("console", (m) => m.type() === "error" && errs.push(m.text()));
+  const errs = []; p.on("pageerror", (e) => errs.push(e.message)); onConsoleError(p, errs);
   await p.goto(URL);
   await p.getByRole("button", { name: "Try demo data" }).click();
   const item = p.getByRole("group", { name: "All behaviors" }).getByRole("button", { name: /^Trying to leave/ });
@@ -67,7 +67,10 @@ const ok = (c, m) => { if (!c) throw new Error("FAIL: " + m); console.log("  ok"
   // A short downward drag on the header springs back; a long one closes.
   const head = await sheet.locator(".sheet-head").boundingBox();
   const hx = head.x + head.width / 2, hy = head.y + 10;
-  await p.mouse.move(hx, hy); await p.mouse.down(); await p.mouse.move(hx, hy + 40, { steps: 10 }); await p.mouse.up();
+  await p.mouse.move(hx, hy); await p.mouse.down();
+  // One frame between moves: WebKit delivers them back to back, which the sheet rightly reads as a flick.
+  for (let dy = 4; dy <= 40; dy += 4) { await p.mouse.move(hx, hy + dy); await p.waitForTimeout(16); }
+  await p.mouse.up();
   await p.waitForTimeout(400);
   ok(await sheet.isVisible(), "a short drag down springs back");
   await p.mouse.move(hx, hy); await p.mouse.down(); await p.mouse.move(hx, hy + 260, { steps: 20 }); await p.mouse.up();
