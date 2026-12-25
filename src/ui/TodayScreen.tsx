@@ -4,6 +4,9 @@
 // time, add what happened before, or delete with a reason). A day runs from local midnight
 // to local midnight (R4, open). No 1 to 7 rating is shown for a single day: the CMAI rates
 // two weeks (manual p.2, p.5).
+// Given `day`, it shows that earlier day instead, opened from Two weeks, so a log noticed late can
+// still be fixed or removed the same way (F-77). Nothing that belongs to today (the quiet-day
+// check-in, watching, "It stopped") is offered there.
 
 import { useEffect, useState, type MouseEvent } from "react";
 import { checkInKey, db, localMidnight, madeHere, type CheckIn, type StoredObservation } from "../data/db";
@@ -34,9 +37,13 @@ interface Props {
   onChange: () => void;
   /** Caregiver code to initials, when caregiver profiles are on (R2): each log says who made it. */
   initialsOf?: Record<string, string>;
+  /** Start of an earlier day to show in place of today (F-77). */
+  day?: number;
+  /** Back to Two weeks, when showing an earlier day. */
+  onBack?: () => void;
 }
 
-export function TodayScreen({ patientId, observations, checkins, onChange, initialsOf }: Props) {
+export function TodayScreen({ patientId, observations, checkins, onChange, initialsOf, day, onBack }: Props) {
   const [open, setOpen] = useState<number | null>(null);
   const [editing, setEditing] = useState<{ obs: SavedObs; viaKeyboard: boolean } | null>(null);
   const [deleted, setDeleted] = useState<SavedObs | null>(null);
@@ -45,12 +52,14 @@ export function TodayScreen({ patientId, observations, checkins, onChange, initi
 
   const now = Date.now();
   const today = localMidnight(now);
-  const groups = dayLogs(observations, today);
-  const hours = logsByHour(observations, today);
+  const shownDay = day ?? today;
+  const past = shownDay !== today;
+  const groups = dayLogs(observations, shownDay);
+  const hours = logsByHour(observations, shownDay);
   const total = hours.reduce((a, b) => a + b, 0);
   const last = groups[0]?.logs[0];
   const hmax = Math.max(1, ...hours);
-  const nowHour = new Date(now).getHours();
+  const nowHour = past ? 24 : new Date(now).getHours();
   const checkedIn = checkins.some((c) => c.day === today);
   const busiest = hours.indexOf(Math.max(...hours));
 
@@ -64,13 +73,13 @@ export function TodayScreen({ patientId, observations, checkins, onChange, initi
   const [watched, setWatched] = useState<number[] | null>(null);
   const [watchTaps, setWatchTaps] = useState(0); // counts changes to watches, so the band redraws
   useEffect(() => {
-    if (!study.watchingHours) return;
+    if (!study.watchingHours || past) return;
     let live = true;
     watchesFor(patientId, today).then((ws) => live && setWatched(watchedMinutesByHour(ws, today, Date.now())));
     return () => {
       live = false;
     };
-  }, [patientId, today, observations, watchTaps]);
+  }, [patientId, today, past, observations, watchTaps]);
   // The band follows every change to a watch, wherever it was made (a tap on the strip, the timeout).
   useEffect(() => (study.watchingHours ? onWatchChange(() => setWatchTaps((n) => n + 1)) : undefined), []);
   const watchedLabel = watched
@@ -194,11 +203,22 @@ export function TodayScreen({ patientId, observations, checkins, onChange, initi
         </p>
       )}
       <div className="log-head">
+        {past && onBack && (
+          <button className="back-btn ghost small" onClick={onBack}>
+            <Icon name="chevron" size={20} className="back-icon" /> Two weeks
+          </button>
+        )}
         <p className="screen-title" aria-hidden>
-          Today
+          {past ? "One day" : "Today"}
         </p>
         <p className="today-date">
-          <b>{new Date(now).toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" })}</b>
+          <b>
+            {new Date(past ? shownDay : now).toLocaleDateString(undefined, {
+              weekday: "long",
+              month: "long",
+              day: "numeric",
+            })}
+          </b>
           <span className="muted"> · day ends at midnight</span>
         </p>
       </div>
@@ -206,7 +226,7 @@ export function TodayScreen({ patientId, observations, checkins, onChange, initi
 
       <dl className="stats">
         <div>
-          <dt>Logs today</dt>
+          <dt>{past ? "Logs" : "Logs today"}</dt>
           <dd>{total}</dd>
         </div>
         <div>
@@ -219,8 +239,13 @@ export function TodayScreen({ patientId, observations, checkins, onChange, initi
         </div>
       </dl>
 
-      {study.watchingHours && <WatchStrip patientId={patientId} onChange={onChange} />}
-      {total === 0 ? (
+      {study.watchingHours && !past && <WatchStrip patientId={patientId} onChange={onChange} />}
+      {total === 0 && past ? (
+        <section className="card today-empty" aria-labelledby="today-empty-h">
+          <h2 id="today-empty-h">No logs on this day</h2>
+          <p className="muted">There is nothing to fix here.</p>
+        </section>
+      ) : total === 0 ? (
         <section className="card today-empty" aria-labelledby="today-empty-h">
           <h2 id="today-empty-h">Nothing logged today</h2>
           <p className="muted">
@@ -240,7 +265,7 @@ export function TodayScreen({ patientId, observations, checkins, onChange, initi
             <div
               className="hours"
               role="img"
-              aria-label={`Logs by hour today. ${hours
+              aria-label={`Logs by hour${past ? "" : " today"}. ${hours
                 .map((n, h) => (n ? `${hourLabel(h)}: ${n}` : ""))
                 .filter(Boolean)
                 .join(", ")}. Busiest: ${hourLabel(busiest)}.`}
@@ -312,7 +337,7 @@ export function TodayScreen({ patientId, observations, checkins, onChange, initi
                           <span className="muted acc-before">
                             {o.before ? `before: ${o.before}${o.beforeNote ? ` (${o.beforeNote})` : ""}` : ""}
                           </span>
-                          {study.stoppedTap && ITEMS[itemId - 1].continuous && o.endedAt === undefined && (
+                          {study.stoppedTap && !past && ITEMS[itemId - 1].continuous && o.endedAt === undefined && (
                             <button
                               className="ghost small"
                               aria-label={`It stopped: ${SHORT_NAMES[itemId]} from ${timeOfDay(o.at)}`}

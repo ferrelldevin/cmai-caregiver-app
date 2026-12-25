@@ -165,8 +165,10 @@ export async function buildResearchExport(input: ResearchExportInput): Promise<R
       const zone = o.tzName ?? tz; // F-58: the zone the log was made in, when it was stored
       if (o.tzName) summary.zoneFromLog++;
       const real = zoneOffsetMin(zone, o.at);
+      // The stored offset is the phone's at the moment of logging, so it is checked at that moment.
+      // A log moved back over a clock change keeps the offset it was logged with, and that is not a mismatch.
       if (o.tzOffsetMin === undefined) summary.offsetFromZone++;
-      else if (o.tzOffsetMin !== real) mismatched++;
+      else if (o.tzOffsetMin !== zoneOffsetMin(zone, o.loggedAt)) mismatched++;
       const mine = (changesOf.get(o.id!) ?? []).sort((a, b) => a.at - b.at || a.id! - b.id!);
       const last = mine[mine.length - 1];
       const extra = input.extras?.(o) ?? {};
@@ -199,7 +201,7 @@ export async function buildResearchExport(input: ResearchExportInput): Promise<R
     });
   if (mismatched)
     throw new ExportBlocked(
-      `${mismatched} of ${logs.length} logs have a time offset that does not match ${tz} when they happened ` +
+      `${mismatched} of ${logs.length} logs have a time offset that does not match ${tz} when they were logged ` +
         `(the phone was probably in another time zone). Nothing was exported and nothing was changed.`,
     );
 

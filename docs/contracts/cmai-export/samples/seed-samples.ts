@@ -119,7 +119,7 @@ export async function makeSamples(): Promise<Sample[]> {
             loggedAt,
             ...(loggedAt - at > 3_600_000 && rand() < 0.5 ? { approx: true } : {}),
             ...(rand() < 0.7 ? { endedAt: at + Math.round(between(5, 45)) * 60_000 } : {}),
-            ...(older ? {} : { by, deviceId: INSTALL_ID, tzOffsetMin: zoneOffsetMin(TZ, at) }),
+            ...(older ? {} : { by, deviceId: INSTALL_ID, tzOffsetMin: zoneOffsetMin(TZ, loggedAt) }),
           };
           rows.push(o);
           const rated = rand() < 0.5;

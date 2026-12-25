@@ -274,13 +274,16 @@ export function DataScreen({
       if (kind === "watches") download(`cmai-watches-${stamp}.csv`, out.watchesCsv, "text/csv");
       if (kind === "ratings") download(`cmai-caregiver-ratings-${stamp}.csv`, out.caregiverRatingsCsv, "text/csv");
       if (kind === "labels") download(`cmai-labels-${stamp}.csv`, out.labelsCsv, "text/csv");
-      const t = Date.now();
-      try {
-        localStorage.setItem(LAST_EXPORT, String(t));
-      } catch {
-        /* private mode */
+      // Only the backup file can be restored, so only it counts as a backup (F-36). A CSV leaves the reminder as it was.
+      if (kind === "json") {
+        const t = Date.now();
+        try {
+          localStorage.setItem(LAST_EXPORT, String(t));
+        } catch {
+          /* private mode */
+        }
+        setLastExport(t);
       }
-      setLastExport(t);
       say("export", kind === "json" ? "Backup saved. Keep this file where the study team told you to." : "CSV saved.");
     } catch (e) {
       say(

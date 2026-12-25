@@ -101,6 +101,18 @@ describe("research export builder", () => {
     expect(await db.observations.count()).toBe(before);
   });
 
+  it("a log moved back over a clock change still exports (F-71)", async () => {
+    // Clocks fall back at 06:00 UTC on 2026-11-01. Logged 10 minutes after, at 1:10 AM EST, then moved 15 minutes
+    // earlier, to 1:55 AM EDT. The stored offset is the one it was logged with.
+    const loggedAt = Date.UTC(2026, 10, 1, 6, 10);
+    const o = await add({ at: loggedAt, loggedAt, tzOffsetMin: -300, tzName: TZ });
+    await editLog(o, { at: loggedAt - 15 * 60_000, approx: true }, loggedAt + 30_000);
+    const [r] = records((await buildResearchExport(base)).text);
+    expect(r.occurred_start_utc).toBe("2026-11-01T05:55:00Z");
+    expect(r.utc_offset_min).toBe(-240); // the zone's offset when it happened, not when it was logged
+    expect(r.revision).toBe(2);
+  });
+
   it("is read-only: no table changes", async () => {
     const o = await add({});
     await editLog(o, { approx: true }, NOW - 3_600_000);

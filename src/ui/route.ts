@@ -1,5 +1,5 @@
 // Where the app is, kept in the URL hash: #/log, #/today, #/twoweeks, #/twoweeks/p<n>, #/data,
-// #/data/<page>. The old #/review (removed with D-14) is unknown, so it lands on the start screen.
+// #/data/<page>, and #/day/<start> for one earlier day's logs, opened from Two weeks (F-77). The old #/review (removed with D-14) is unknown, so it lands on the start screen.
 // Score folded into Two weeks (step 4.4): #/scores and #/scores/p<n> still open, as #/twoweeks
 // and #/twoweeks/p<n>, so a saved address or an installed phone lands in the right place.
 // Picking a period replaces the entry, like a tab.
@@ -18,6 +18,8 @@ export interface Route {
   page: DataPage | null;
   period?: number;
   rating?: RatingTarget;
+  /** One earlier day's logs, opened from Two weeks (F-77): the day's start, in milliseconds. */
+  day?: number;
 }
 /** The caregiver's two-week rating for one resident and period (F-47, plan 5.4): #/rating/P-03/p2. */
 export interface RatingTarget {
@@ -48,6 +50,10 @@ export function parseRoute(hash: string): Route | null {
     if (!n || !/^[A-Z0-9-]{1,20}$/.test(page ?? "")) return null;
     return { tab: "log", page: null, rating: { patientId: page, period: Number(n[1]) } };
   }
+  if (name === "day") {
+    const start = /^[1-9]\d{11,13}$/.test(page ?? "") ? Number(page) : NaN;
+    return Number.isSafeInteger(start) ? { tab: "twoweeks", page: null, day: start } : null;
+  }
   const tab = name === "scores" ? "twoweeks" : name;
   if (!TABS.includes(tab as Tab)) return null;
   if (tab === "twoweeks") {
@@ -61,7 +67,9 @@ export function parseRoute(hash: string): Route | null {
 export const routeHash = (r: Route) =>
   r.rating
     ? `#/rating/${r.rating.patientId}/p${r.rating.period}`
-    : `#/${r.tab}${r.page ? `/${r.page}` : r.tab === "twoweeks" && r.period ? `/p${r.period}` : ""}`;
+    : r.day
+      ? `#/day/${r.day}`
+      : `#/${r.tab}${r.page ? `/${r.page}` : r.tab === "twoweeks" && r.period ? `/p${r.period}` : ""}`;
 
 /** How long the app must have been out of sight before coming back counts as opening it again. */
 export const AWAY_MS = 5 * 60_000;
@@ -105,8 +113,8 @@ export function useRoute(fallback: () => Route) {
   const pushed = () => (history.state as { cmaiPage?: boolean } | null)?.cmaiPage === true;
 
   const go = (next: Route) => {
-    // A Data page or a rating is pushed, so the back gesture returns to where it was opened.
-    const isPage = (r: Route) => !!(r.page || r.rating);
+    // A Data page, a rating or an earlier day is pushed, so the back gesture returns to where it was opened.
+    const isPage = (r: Route) => !!(r.page || r.rating || r.day);
     if (isPage(route) && pushed() && !isPage(next)) {
       // Pop the page we pushed, then land on the target in its place.
       pending.current = next;

@@ -8,6 +8,7 @@ A scoring change is always called out here with its new `RULE_VERSION`. Day-by-d
 
 ### Changed
 
+- A log from an earlier day can be fixed (F-77, design note 035). Under "Logs per day" on Two weeks, "Fix a log from one of these days" lists the period's earlier days that have logs. A day opens that day's logs, with the same Edit as on Today: move the time, correct the behavior, or remove the log with a reason and a confirm. Nothing is added to Log or Today. Both builds. Draft, waiting on Devin.
 - People are named by role, not name. The About small print now reads "a prototype for a university research lab", and lab-build notes and the research export message say "the principal investigator". No storage, scoring or export format change.
 - Text follows the reader's own text size (F-69, design note 033). On an iPhone the app now grows with Text Size and Larger Text, and elsewhere with the browser's font size, up to one and a half times the usual size. At larger sizes the Log tiles go two across and the Two weeks table scrolls inside its card. Nothing changes at the usual size. Not yet confirmed on a real iPhone.
 - "When did it happen" chips on the confirmation (F-51, design note 032). After a log, "When?" offers Just now, 5 min ago and 15 min ago; a chip moves the log back from when it was logged and marks the time approximate, as the log details sheet does, and the change history keeps the old time. Three chips, not four: Earlier… is left out because Edit in the same bar opens the same sheet. A chip before the resident's first day is refused with the first-day message. Both builds; in the lab build the reason is filled in as "Wrong time" and nothing is asked.
@@ -21,11 +22,15 @@ A scoring change is always called out here with its new `RULE_VERSION`. Day-by-d
 
 ### Fixed
 
+- Lab build: the research export no longer refuses a date range because one log was moved back across a clock change (F-71, design note 034). The offset check now looks at the moment the log was made, which is when the app stamps the offset. No format change.
+- Lab build: `watched_minutes` in the Scores CSV counts two caregivers watching at the same time once, as the screens and the label file do (F-72, D-25). It was the sum of every watch.
+- Saving a CSV no longer clears "Backup due" (F-73). Only the backup file, which can be restored, counts as a backup. Both builds.
 - Three places still used screen names the app no longer has: the welcome card said "Score", Today's quiet-day line said "on Score", and the back button on every Settings page said "Data". They now say "Two weeks" and "Settings", as the tab bar does (F-49).
 - Notes from the lab to itself ("Open: R4", "Open: D-17", "Open: D-18") no longer show on a caregiver's Today and Two weeks screens; they show in the lab build only, where a register ID links to the register (F-65, design note 030, build plan 4.8). First step of the simplicity plan.
 
 ### Added
 
+- Correctness audit of scoring, periods, saving, restore, export and updates (`docs/audits/2026-12-25-correctness-audit.md`, design note 034). Tests added for four planted faults the unit tests let through (F-74). Register rows F-75 to F-79 are findings with nothing built: a role change rewriting exported logs, the app reloading itself mid-use on an update, earlier days' logs not being correctable, restore keeping the phone's older copy, and six small items.
 - Register row F-70, a question with nothing built: whether 88% within 1 point is the right pass mark for agreement. An outside review reports the manual gives three figures (92%, 92%, 88%); not yet confirmed.
 - Register row F-69, a finding with nothing built: the app does not follow the iPhone's text size setting. Zooming with two fingers is not blocked; the checklist confirms it on a phone.
 - A one-page quick card for caregivers and a five-minute setup script for whoever sets up the phone (build plan 3.12). Both use the app's current screen names and the "When?" chips. No app change.
