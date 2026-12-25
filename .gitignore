@@ -8,3 +8,5 @@ references/
 .checks/
 coverage/
 storybook-static
+# A check run without its output folder writes to a folder named "undefined" (happened in 43cb1c8).
+/undefined/
