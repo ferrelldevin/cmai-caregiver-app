@@ -103,7 +103,16 @@ export function Sheet({
       const start = viaKeyboard && keyboardFocus ? d.querySelector<HTMLElement>(keyboardFocus) : null;
       (start ?? d).focus();
     }
-    if (!open && d.open) d.close();
+    if (!open && d.open) {
+      d.close();
+      // close() hands focus back to what had it before. After a tap, don't let WebKit draw a
+      // keyboard focus ring there (F-14); the focus itself stays, for screen readers.
+      const back = document.activeElement;
+      if (!viaKeyboard && back instanceof HTMLElement && back !== document.body) {
+        back.blur();
+        back.focus({ preventScroll: true, focusVisible: false } as FocusOptions);
+      }
+    }
     if (!open) return;
     const unlock = lockPage();
     const unfollow = followKeyboard(d);
