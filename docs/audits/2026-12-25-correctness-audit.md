@@ -6,14 +6,14 @@ Scope: whether the app's numbers and saved data are right end to end, and whethe
 
 - The scoring engine matches the written rule. No score a caregiver sees was found to be wrong on a phone that stays in one time zone.
 - Three real faults were fixed, each reproduced first: two in lab-build exports, one in the backup reminder.
-- Six findings are left open (rows 2, 3, 6, 7, 8 and 10 below) because they are data rules or screen changes, not slips.
+- Five findings are left open (rows 3, 6, 7, 8 and 10 below; row 2 was built as a draft afterwards) because they are data rules or screen changes, not slips.
 
 ## Findings, ranked by effect on a caregiver or on the data
 
 | #   | Finding                                                                                                                                         | Who it touches                  | Effect                                                                    | State                               |
 | --- | ----------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------- | ------------------------------------------------------------------------- | ----------------------------------- |
 | 1   | A CSV download cleared "Backup due" for a week (F-73)                                                                                           | Every caregiver                 | A lost phone that week means lost logs with no warning given              | Fixed                               |
-| 2   | A log from an earlier day cannot be changed or removed (F-77)                                                                                   | Every caregiver                 | A wrong tap noticed next day stays in the count and can raise a rating    | Open, needs a design pick           |
+| 2   | A log from an earlier day cannot be changed or removed (F-77)                                                                                   | Every caregiver                 | A wrong tap noticed next day stays in the count and can raise a rating    | Built as a draft (note 035) |
 | 3   | Restore keeps the phone's older copy of a log and says nothing; a code typed before restoring puts every restored log "before start" (F-78, D-19) | Anyone moving to a new phone    | Deleted logs come back as counted; or a period shows 0 after a restore    | Open, data rule                     |
 | 4   | Research export refused a whole date range after one log was moved back across a clock change (F-71)                                            | Lab, twice a year               | No export, and once sending is on, no sending for that resident           | Fixed                               |
 | 5   | `watched_minutes` in the Scores CSV counted overlapping watches twice (F-72)                                                                    | Lab analysis                    | Coverage overstated in one file; screens and label file were right        | Fixed                               |

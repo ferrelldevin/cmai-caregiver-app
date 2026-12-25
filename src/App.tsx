@@ -320,6 +320,7 @@ export default function App() {
     if (id !== tab) return setTab(id);
     // Tapping the tab you are on: leave a Data page, or go back to the top (iOS convention).
     if (route.page) return back();
+    if (route.day) return go(weeksRoute(patientId));
     window.scrollTo({
       top: 0,
       behavior: window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
@@ -488,7 +489,9 @@ export default function App() {
             ? "Two-week rating"
             : shown === "data" && route.page
               ? PAGE_TITLES[route.page]
-              : TABS.find((t) => t.id === shown)!.title}
+              : shown === "twoweeks" && route.day
+                ? "Logs for one day"
+                : TABS.find((t) => t.id === shown)!.title}
           {current ? `, ${current.id}` : ""}
         </h1>
         {!everLoaded ? (
@@ -581,6 +584,17 @@ export default function App() {
             onChange={refresh}
             initialsOf={study.caregiverProfiles ? initialsOf : undefined}
           />
+        ) : shown === "twoweeks" && route.day ? (
+          <TodayScreen
+            key={route.day}
+            patientId={patientId!}
+            observations={observations}
+            checkins={checkins}
+            onChange={refresh}
+            initialsOf={study.caregiverProfiles ? initialsOf : undefined}
+            day={route.day}
+            onBack={() => go(weeksRoute(patientId))}
+          />
         ) : loaded && !error ? (
           <TwoWeeksScreen
             key={patientId}
@@ -591,6 +605,7 @@ export default function App() {
             period={route.period}
             onPeriod={(n) => go({ tab: "twoweeks", page: null, period: n })}
             onLog={() => setTab("log")}
+            onDay={(start) => go({ tab: "twoweeks", page: null, day: start })}
             onExport={() => go({ tab: "data", page: "backup" })}
           />
         ) : (

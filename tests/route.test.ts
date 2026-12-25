@@ -24,6 +24,22 @@ describe("routes", () => {
     expect(parseRoute("#/data/nope")).toEqual({ tab: "data", page: null });
   });
 
+  it("reads an earlier day opened from Two weeks, and keeps the Two weeks tab (F-77)", () => {
+    const start = new Date(2026, 11, 22).getTime();
+    expect(parseRoute(`#/day/${start}`)).toEqual({ tab: "twoweeks", page: null, day: start });
+    expect(routeHash({ tab: "twoweeks", page: null, day: start })).toBe(`#/day/${start}`);
+    for (const bad of [
+      "#/day",
+      "#/day/",
+      "#/day/yesterday",
+      "#/day/-5",
+      "#/day/12",
+      "#/day/1e12",
+      "#/day/99999999999999999",
+    ])
+      expect(parseRoute(bad)).toBeNull();
+  });
+
   it("writes what it reads", () => {
     for (const h of ["#/log", "#/today", "#/data", "#/data/display", "#/data/about"])
       expect(routeHash(parseRoute(h)!)).toBe(h);

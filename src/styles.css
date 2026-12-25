@@ -3071,3 +3071,16 @@ table.cmp td {
 .log-howto {
   margin-top: var(--s3);
 }
+
+/* Two weeks: the days whose logs can be opened and fixed (F-77). */
+.fix-day-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--s2);
+}
+.fix-day-list button {
+  width: 100%;
+  text-align: left;
+}

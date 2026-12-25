@@ -64,6 +64,8 @@ interface Props {
   period?: number; // 1-based, from the URL
   onPeriod: (period: number) => void;
   onLog: () => void;
+  /** Opens one earlier day's logs, where a log can be fixed or removed (F-77). */
+  onDay: (dayStart: number) => void;
   onExport: () => void;
 }
 
@@ -75,6 +77,7 @@ export function TwoWeeksScreen({
   period,
   onPeriod,
   onLog,
+  onDay,
   onExport,
 }: Props) {
   const selected = selectedPeriod(windows, period);
@@ -144,6 +147,8 @@ export function TwoWeeksScreen({
   const heatMax = Math.max(0, ...figures.grid.cells.flat());
   const bins = heatBins(heatMax);
   const shownDays = figures.days.filter((d) => d.state !== "future");
+  // Earlier days with logs, newest first. Today's logs are fixed on Today.
+  const fixable = figures.days.filter((d) => d.state === "logged").reverse();
   const names = (items: typeof rows) => items.map((i) => SHORT_NAMES[i.id]).join(", ");
   const finished = windows.filter((w) => !w.score.provisional);
   const history = new Map(ITEMS.map((i) => [i.id, meaningfulChanges(finished.map((w) => w.ratings[i.id]))]));
@@ -375,6 +380,21 @@ export function TwoWeeksScreen({
           })}
         </div>
         <p className="card-sub">? marks a day with no log and no "nothing to log" check-in: unknown, not zero.</p>
+        {/* F-77: a log from an earlier day is fixed here; Today only reaches today's. */}
+        {fixable.length > 0 && (
+          <details className="fix-day">
+            <summary>Fix a log from one of these days</summary>
+            <ul className="fix-day-list">
+              {fixable.map((d) => (
+                <li key={d.start}>
+                  <button className="ghost small" onClick={() => onDay(d.start)}>
+                    {wmd(d.start)} · {d.count} {d.count === 1 ? "log" : "logs"}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </details>
+        )}
       </section>
 
       <section className="card" aria-labelledby="tw-time">

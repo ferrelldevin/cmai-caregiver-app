@@ -83,6 +83,43 @@ const ok = (c, m) => { if (!c) throw new Error("FAIL: " + m); console.log("  ok"
   // Earlier goes back; export goes to Backup and export.
   await p.getByRole("button", { name: "Earlier period" }).click();
   await h2("This period").waitFor(); ok(true, "Earlier period goes back to the finished one");
+
+  // F-77: a log from an earlier day can be fixed. Two weeks lists the days with logs; a day opens
+  // that day's logs, where Edit is the same sheet as on Today and a delete asks for a reason.
+  const finished = p.url();
+  await p.locator(".fix-day summary").click();
+  const dayBtn = p.locator(".fix-day-list button").first();
+  const dayText = await dayBtn.innerText();
+  const before = Number(/(\d+) logs?$/.exec(dayText)[1]);
+  await dayBtn.click();
+  await p.getByRole("button", { name: "Two weeks", exact: true }).first().waitFor();
+  ok(/#\/day\/\d+$/.test(p.url()), "a day from the list opens with its own address: " + dayText);
+  ok((await p.locator(".stats dd").first().innerText()) === String(before), "the day shows the same number of logs as its row");
+  ok((await p.getByRole("button", { name: /Nothing to log/ }).count()) === 0 && (await p.getByRole("button", { name: /^It stopped/ }).count()) === 0, "nothing that belongs to today is offered on an earlier day");
+  ok((await p.locator("nav.tabs button.on").innerText()).includes("Two weeks"), "the Two weeks tab stays marked");
+  await p.reload(); await p.locator(".acc-head").first().waitFor();
+  ok((await p.locator(".stats dd").first().innerText()) === String(before), "reload keeps the day");
+  await p.locator(".acc-head").first().click();
+  await p.locator(".acc-body li").first().getByRole("button", { name: /^Edit/ }).click();
+  const sheet = p.getByRole("dialog").filter({ has: p.getByRole("button", { name: "Delete log" }) }).first();
+  await sheet.waitFor();
+  await sheet.getByRole("button", { name: "Delete log" }).click();
+  const del = p.getByRole("dialog", { name: "Delete this log?" });
+  await del.waitFor();
+  ok(await del.getByRole("button", { name: "Delete log" }).isDisabled(), "removing an earlier day's log still asks for a reason");
+  await del.getByRole("button", { name: "Tapped by mistake" }).click();
+  await del.getByRole("button", { name: "Delete log" }).click();
+  await p.locator(".snackbar", { hasText: "Deleted" }).waitFor();
+  await p.waitForFunction((n) => document.querySelector(".stats dd")?.textContent === String(n), before - 1, { timeout: 3000 }).catch(() => {});
+  ok((await p.locator(".stats dd").first().innerText()) === String(before - 1), "the removed log leaves the day's count: " + (await p.locator(".stats dd").first().innerText()));
+  await p.screenshot({ path: `${OUT}/twoweeks-earlier-day.png`, fullPage: true });
+  await p.goBack(); await h2("This period").waitFor();
+  ok(p.url() === finished, "Back returns to Two weeks on the same period");
+  await p.locator(".fix-day summary").click();
+  const after = await p.locator(".fix-day-list button").allInnerTexts();
+  const same = after.find((t) => t.startsWith(dayText.split(" · ")[0]));
+  ok(before === 1 ? !same : new RegExp(`· ${before - 1} logs?$`).test(same), "and the day's row counts one fewer");
+
   await p.getByRole("button", { name: /^Export/ }).click(); await p.waitForTimeout(300);
   ok(p.url().endsWith("#/data/backup"), "Export opens Settings, Backup and export");
 
