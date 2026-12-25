@@ -24,9 +24,11 @@ const heading = (p, name) => p.getByRole("heading", { name }).waitFor();
 
 // The app's own database, opened at whatever version it is.
 const idb = (p, fn, arg) => p.evaluate(([src, a]) => new Promise((resolve, reject) => {
+  console.log("idb: opening");
   const req = indexedDB.open("cmai-tracker");
   req.onerror = () => reject(req.error);
-  req.onsuccess = () => { const db = req.result; (0, eval)(src)(db, a).then((r) => { db.close(); resolve(r); }, reject); };
+  req.onblocked = () => reject(new Error("the database open was blocked"));
+  req.onsuccess = () => { console.log("idb: open"); const db = req.result; (0, eval)(src)(db, a).then((r) => { db.close(); resolve(r); }, reject); };
 }), [fn.toString(), arg]);
 
 // P-01 whose period 1 ended yesterday, JM (C-01) signed in, and 20 made-up Hitting logs by JM in period 1.
@@ -49,7 +51,7 @@ async function setUp(p) {
       const at = anchor + (i % 13) * 86400000 + 9 * 3600000 + i * 60000;
       tx.objectStore("observations").add({ patientId: "P-01", itemId: 7, at, loggedAt: at, by: "C-01", uid: crypto.randomUUID() });
     }
-    tx.oncomplete = () => resolve(); tx.onerror = () => reject(tx.error);
+    tx.oncomplete = () => resolve(); tx.onerror = () => reject(tx.error); tx.onabort = () => reject(tx.error ?? new Error("the seed was aborted"));
   }));
   at("reloading after the seed");
   await p.reload();
@@ -61,6 +63,7 @@ async function setUp(p) {
   const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, bypassCSP: true });
   const p = await ctx.newPage();
   const errs = []; p.on("pageerror", (e) => errs.push(e.message));
+  p.on("console", (m) => m.text().startsWith("idb: ") && at(`seeding, ${m.text()}`));
   await setUp(p);
 
   // Due, but never in the way of a log.
