@@ -1,12 +1,12 @@
 # Correctness audit, 2026-12-25
 
-Scope: whether the app's numbers and saved data are right end to end, and whether the tests would notice if they were not. Run on `main` at 3576d7c with made-up data only, in a cloud Linux container (Node 22, headless Chromium, fake IndexedDB for unit tests). Design note 034 covers the fixes; register rows F-71 to F-79 hold the findings.
+Scope: whether the app's numbers and saved data are right end to end, and whether the tests would notice if they were not. Run on `main` at 3576d7c with made-up data only, in a cloud Linux container (Node 22, headless Chromium, fake IndexedDB for unit tests). Design note 034 covers the fixes; register rows F-71 to F-79 hold the findings, and finding 7 is evidence for D-22.
 
 ## Bottom line
 
 - The scoring engine matches the written rule. No score a caregiver sees was found to be wrong on a phone that stays in one time zone.
 - Three real faults were fixed, each reproduced first: two in lab-build exports, one in the backup reminder.
-- Five findings are left for a decision because they are data rules or screen changes, not slips.
+- Six findings are left open (rows 2, 3, 6, 7, 8 and 10 below) because they are data rules or screen changes, not slips.
 
 ## Findings, ranked by effect on a caregiver or on the data
 
@@ -45,8 +45,8 @@ Reviewed by Claude in this audit, which did not write any of them. State as of 2
 
 | PR  | What                                  | Verdict                | Why                                                                                                                                                                                                                                                                                         |
 | --- | ------------------------------------- | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 109 | Sync server (F-62)                    | Not ready: conflicts   | Checks green, but it conflicts with `main` in `docs/lab/ai-use-ledger.md` and `docs/review-register.md` (documents only). Server code read in full: a push is all or nothing, the same revision with different content is refused, pulls are by newest revision. No new fault found in it |
-| 110 | App sends logs (F-63), stacked on 109 | Not ready: one fault   | Clean against 109; against `main` it conflicts in 7 files. Fault: after a role change the server refuses the record for good and the app retries every 15 minutes with no way out but deleting server data (F-75). F-71 would also have blocked it. Its description does not name its reviewer |
+| 109 | Sync server                    | Not ready: conflicts   | Checks green, but it conflicts with `main` in `docs/lab/ai-use-ledger.md` and `docs/review-register.md` (documents only). Server code read in full: a push is all or nothing, the same revision with different content is refused, pulls are by newest revision. No new fault found in it |
+| 110 | App sends logs, stacked on 109 | Not ready: one fault   | Clean against 109; against `main` it conflicts in 7 files. Fault: after a role change the server refuses the record for good and the app retries every 15 minutes with no way out but deleting server data (F-75). F-71 would also have blocked it. Its description does not name its reviewer |
 | 137 | dependency-review-action 5.0.0 to 5.0.1 | Fine after a rebase  | One pinned line. Its only failure was the audit step on a base older than PR 141                                                                                                                                                                                                             |
 | 138 | 16 npm minor and patch updates        | Not ready              | The accessibility check fails on the "what counts" sheet in light and dark, and a port clash. Needs a look at the axe-core update before merging                                                                                                                                             |
 | 139 | @babel/plugin-transform-runtime 7 to 8 | Close, do not merge   | `npm ci` cannot resolve it (workbox-build needs Babel 7). The package is not imported anywhere in the repo                                                                                                                                                                                   |
